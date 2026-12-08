@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>清澄ライラのふしぎなボイス</title>
+
+    <!-- OGP / SNS共有設定 -->
+  <meta property="og:site_name" content="清澄ライラのふしぎなボイス" />
+  <meta property="og:title" content="清澄ライラのふしぎなボイス" />
+  <meta property="og:description" content="配信のひとこまや音あそびを、気になる瞬間だけ切り出して何度でも聴けるファンメイド・ボイスデッキ" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tongfengtingzuipparadenqieriba-hub.github.io/lyra-voice-archive/" />
+  <meta property="og:image" content="https://tongfengtingzuipparadenqieriba-hub.github.io/lyra-voice-archive/ogp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="清澄ライラのふしぎなボイス" />
+  <meta name="twitter:description" content="配信のひとこまや音あそびを、気になる瞬間だけ切り出して何度でも聴けるファンメイド・ボイスデッキ" />
+  <meta name="twitter:image" content="https://tongfengtingzuipparadenqieriba-hub.github.io/lyra-voice-archive/ogp.jpg" />
+
+  <style>
+    :root {
+      /* 公式設定カラー */
+      --main-mist: #f4f3f5;
+      --sub-violet: #8871e2;
+      --sub-violet-dark: #6b53c9;
+      --sub-violet-soft: rgba(136, 113, 226, 0.12);
+      --sub-violet-glow: rgba(136, 113, 226, 0.24);
+
+      /* サーフェス・テキスト */
+      --surface: rgba(255, 255, 255, 0.86);
+      --surface-solid: #ffffff;
+      --surface-hover: #ffffff;
+      --text-main: #231f32;
+      --text-sub: #655f7a;
+      --line: rgba(136, 113, 226, 0.18);
+      --fav: #e5a50a;
+
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      color: var(--text-main);
+      background-color: var(--main-mist);
+      background-image:
+        radial-gradient(ellipse 85% 45% at 50% -8%, rgba(136, 113, 226, 0.16), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 90% 18%, rgba(136, 113, 226, 0.09), transparent 65%),
+        radial-gradient(ellipse 45% 35% at 10% 75%, rgba(136, 113, 226, 0.07), transparent 65%);
+      min-height: 100vh;
+      padding: 28px 18px 80px;
+      line-height: 1.65;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* ヘッダー */
+    .hero {
+      text-align: center;
+      padding: 16px 12px 28px;
+      margin-bottom: 22px;
+    }
+
+    .hero-badges {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--sub-violet);
+      background: var(--surface-solid);
+      border: 1px solid var(--line);
+      padding: 4px 14px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 4px 14px rgba(136, 113, 226, 0.08);
+    }
+
+    .earphone-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--sub-violet-dark);
+      background: var(--sub-violet-soft);
+      border: 1px solid rgba(136, 113, 226, 0.3);
+      padding: 4px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .earphone-pill svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--sub-violet);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 4vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #2d2645 0%, var(--sub-violet) 65%, #a28ef0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      max-width: 720px;
+      margin: 0 auto;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    /* プレーヤーデッキ */
+    .deck {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: 288px 1fr;
+      gap: 20px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(136, 113, 226, 0.12);
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 720px) {
+      .deck {
+        position: static;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .screen-frame {
+      width: 100%;
+      max-width: 288px;
+      aspect-ratio: 16 / 9;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #191624;
+      border: 1px solid rgba(136, 113, 226, 0.25);
+      margin: 0 auto;
+    }
+
+    .screen-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .deck-info {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .deck-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--sub-violet);
+    }
+
+    .now-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #c4bed6;
+      flex-shrink: 0;
+    }
+
+    .pulse-dot.is-active {
+      background: var(--sub-violet);
+      box-shadow: 0 0 10px var(--sub-violet);
+      animation: pulse 1.6s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.28); opacity: 0.7; }
+    }
+
+    .deck-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .action-btn {
+      background: var(--main-mist);
+      color: var(--text-main);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 6px 15px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .action-btn:hover {
+      background: var(--sub-violet-soft);
+      border-color: var(--sub-violet);
+      color: var(--sub-violet-dark);
+    }
+
+    .action-btn.primary {
+      background: var(--sub-violet);
+      color: #ffffff;
+      border-color: var(--sub-violet);
+      box-shadow: 0 4px 12px rgba(136, 113, 226, 0.28);
+    }
+
+    .action-btn.primary:hover {
+      background: var(--sub-violet-dark);
+      border-color: var(--sub-violet-dark);
+      color: #ffffff;
+    }
+
+    .deck-note {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+    }
+
+    /* フィルター・検索バー */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--text-sub);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--sub-violet-dark);
+      border-color: var(--sub-violet);
+    }
+
+    .tab-btn.is-selected {
+      background: var(--sub-violet);
+      color: #ffffff;
+      border-color: var(--sub-violet);
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(136, 113, 226, 0.22);
+    }
+
+    .search-input {
+      background: var(--surface-solid);
+      color: var(--text-main);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 7px 15px;
+      font-size: 0.84rem;
+      min-width: 220px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-sub);
+      opacity: 0.75;
+    }
+
+    .search-input:focus {
+      border-color: var(--sub-violet);
+      box-shadow: 0 0 0 3px var(--sub-violet-glow);
+    }
+
+    /* ボイスカードグリッド */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .voice-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 4px 16px rgba(136, 113, 226, 0.05);
+      transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .voice-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--sub-violet);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(136, 113, 226, 0.14);
+    }
+
+    .voice-card:active {
+      transform: scale(0.985);
+    }
+
+    .voice-card.is-playing {
+      background: #ffffff;
+      border-color: var(--sub-violet);
+      box-shadow: 0 0 0 2px var(--sub-violet-glow), 0 10px 24px rgba(136, 113, 226, 0.18);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-cat {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--sub-violet-dark);
+      background: var(--sub-violet-soft);
+      padding: 2px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .card-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .card-warn {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #8a4b08;
+      background: rgba(245, 166, 35, 0.18);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.02em;
+    }
+
+    .card-whisper {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--sub-violet-dark);
+      background: rgba(136, 113, 226, 0.1);
+      border: 1px solid rgba(136, 113, 226, 0.35);
+      padding: 2px 8px;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.02em;
+    }
+
+    .fav-toggle {
+      background: none;
+      border: none;
+      color: #b4aec9;
+      font-size: 1.05rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 4px;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .fav-toggle:hover {
+      transform: scale(1.18);
+      color: var(--sub-violet);
+    }
+
+    .fav-toggle.is-fav {
+      color: var(--fav);
+    }
+
+    .card-label {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--text-sub);
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-sub);
+      background: var(--surface);
+      border: 1px dashed var(--line);
+      border-radius: var(--radius-md);
+    }
+
+    /* フッター */
+    footer {
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .footer-notice {
+      max-width: 680px;
+    }
+
+    .notice-link-btn {
+      background: var(--surface-solid);
+      color: var(--sub-violet-dark);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 5px 13px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      flex-shrink: 0;
+    }
+
+    .notice-link-btn:hover {
+      background: var(--sub-violet-soft);
+      border-color: var(--sub-violet);
+    }
+
+    .archive-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .archive-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .archive-toggle-btn {
+      background: var(--main-mist);
+      color: var(--sub-violet-dark);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 3px 11px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .archive-toggle-btn:hover {
+      background: var(--sub-violet-soft);
+      border-color: var(--sub-violet);
+    }
+
+    .archive-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .archive-panel.is-open {
+      display: block;
+    }
+
+    .archive-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .archive-list li {
+      font-size: 0.76rem;
+      line-height: 1.5;
+    }
+
+    footer a {
+      color: var(--sub-violet-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* 免責・利用案内モーダル */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(25, 20, 42, 0.45);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 20px 48px rgba(35, 31, 50, 0.22);
+      color: var(--text-main);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--sub-violet-dark);
+    }
+
+    .modal-close {
+      background: var(--main-mist);
+      color: var(--text-main);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background: var(--sub-violet-soft);
+      border-color: var(--sub-violet);
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--text-sub);
+    }
+
+    .modal-body h3 {
+      font-size: 0.88rem;
+      color: var(--text-main);
+      margin-bottom: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-badges">
+        <span class="hero-tag">LYRA VOICE ARCHIVE</span>
+        <span class="earphone-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+          </svg>
+          イヤフォン推奨
+        </span>
+      </div>
+      <h1>清澄ライラのふしぎなボイス</h1>
+      <p>配信のひとこまや音あそびを、気になる瞬間だけ切り出して何度でも聴けるファンメイド・ボイスデッキ</p>
+    </header>
+
+    <section class="deck" aria-label="再生プレーヤー">
+      <div class="screen-frame">
+        <div id="player"></div>
+      </div>
+      <div class="deck-info">
+        <span class="deck-eyebrow">NOW SELECTED</span>
+        <div id="nowPlaying" class="now-title">ボイスカードを選んでください</div>
+        <div class="status-row">
+          <span id="statusDot" class="pulse-dot"></span>
+          <span id="statusText">待機中</span>
+        </div>
+        <div class="deck-actions">
+          <button id="stopBtn" class="action-btn" type="button">停止</button>
+          <button id="randomBtn" class="action-btn primary" type="button">ふしぎランダム再生</button>
+        </div>
+        <p class="deck-note">
+          ※同じカードを押すと頭出しリピートします。YouTube無料会員アカウントでは広告再生後に指定区間へ移動します。
+        </p>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div id="filterTabs" class="filter-tabs" role="tablist" aria-label="カテゴリ絞り込み"></div>
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="セリフ・カテゴリで検索..."
+        aria-label="ボイス検索"
+      />
+    </div>
+
+    <div id="voiceGrid" class="voice-grid"></div>
+
+    <footer>
+      <div class="footer-top-row">
+        <p class="footer-notice">
+          本サイトは個人ファンによる非公式の二次創作ファンサイトであり、カバー株式会社およびホロライブプロダクション、mekPark、その他公式関係者とは一切関係ありません。
+        </p>
+        <button id="openNoticeBtn" class="notice-link-btn" type="button">権利・免責・利用案内</button>
+      </div>
+      <div class="archive-box">
+        <div class="archive-head">
+          <span>出典アーカイブ（<span id="archiveCount">0</span>件）</span>
+          <button id="toggleArchiveBtn" class="archive-toggle-btn" type="button" aria-expanded="false">
+            一覧を開く
+          </button>
+        </div>
+        <div id="archivePanel" class="archive-panel">
+          <ul id="archiveLinks" class="archive-list"></ul>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 権利・免責・利用案内モーダル -->
+  <div id="noticeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="noticeModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="noticeModalTitle">権利・免責・利用案内</h2>
+        <button id="closeNoticeBtn" class="modal-close" type="button">閉じる</button>
+      </div>
+      <div class="modal-body">
+        <section>
+          <h3>1. 非公式ファンサイトについて</h3>
+          <p>
+            当サイトは清澄ライラさんの配信アーカイブをより楽しく振り返るための個人制作ファンサイトです。公式の運営・公認サイトではなく、カバー株式会社、ホロライブプロダクション、mekParkおよび関連団体とは一切関係ありません。
+          </p>
+        </section>
+        <section>
+          <h3>2. 音声・映像の権利と再生方法</h3>
+          <p>
+            当サイトでは音声・動画データの無断転載や再配布を行わず、YouTube公式埋め込みプレーヤー（IFrame Player API）を用いて対象アーカイブの指定区間を再生しています。すべての動画・音声・キャラクターに関する権利は各権利者に帰属します。
+          </p>
+        </section>
+        <section>
+          <h3>3. 営利目的・広告表示について</h3>
+          <p>
+            当サイトは非営利のファン活動として公開しています。YouTube埋め込みプレーヤーの再生時にYouTube側の仕様やアカウント状態により広告が表示される場合がありますが、これらはYouTubeプラットフォーム側の仕組みによるものです。
+          </p>
+        </section>
+        <section>
+          <h3>4. 削除・修正対応と免責</h3>
+          <p>
+            権利元からの要請やガイドラインの改定、対象動画の公開状況の変化等に応じて、予告なくボイスの修正・非公開化、またはサイト全体の公開停止を行う場合があります。当サイトの利用により生じた損害等について、運営者は一切の責任を負いません。
+          </p>
+        </section>
+        <section>
+          <h3>5. お気に入りデータの保存について</h3>
+          <p>
+            お気に入り登録の状態は、お使いのブラウザ内のストレージ（localStorage）にのみ保存され、外部サーバーへ送信・収集されることはありません。
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ボイスデータ定義ファイルを先に読み込む -->
+  <script src="voices.js"></script>
+
+  <script>
+    (function () {
+      const CONFIG = window.VOICE_CONFIG || {};
+      const DEFAULT_VIDEO_ID = CONFIG.defaultVideoId || "zSmwIonV55U";
+      const ARCHIVES = CONFIG.archives || {};
+      const RAW_VOICES = Array.isArray(CONFIG.voices) ? CONFIG.voices : [];
+
+      const STORAGE_KEY_FAVS = "lyra_fushigi_voice_favs_v1";
+
+      function parseTimeSec(val) {
+        if (typeof val === "number" && Number.isFinite(val)) return val;
+        if (typeof val === "string") {
+          const trimmed = val.trim();
+          if (/^\d+(\.\d+)?$/.test(trimmed)) {
+            return parseFloat(trimmed);
+          }
+          const parts = trimmed.split(":").map((p) => parseFloat(p));
+          if (parts.length === 2 && parts.every((n) => Number.isFinite(n))) {
+            return parts[0] * 60 + parts[1];
+          }
+          if (parts.length === 3 && parts.every((n) => Number.isFinite(n))) {
+            return parts[0] * 3600 + parts[1] * 60 + parts[2];
+          }
+        }
+        return 0;
+      }
+
+      function formatSec(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+      }
+
+      function formatDuration(start, end) {
+        const diff = Math.max(0.5, end - start);
+        return `${diff.toFixed(1)}秒`;
+      }
+
+      const VOICES = RAW_VOICES.map((v, idx) => {
+        const startSec = parseTimeSec(v.start);
+        const endSec = parseTimeSec(v.end);
+        return {
+          id: v.id || `voice-${idx}`,
+          videoId: v.videoId || DEFAULT_VIDEO_ID,
+          label: v.label || "無題ボイス",
+          category: v.category || "その他",
+          start: startSec,
+          end: endSec > startSec ? endSec : startSec + 5,
+          loud: Boolean(v.loud),
+          whisper: Boolean(v.whisper)
+        };
+      });
+
+      function loadFavorites() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_FAVS);
+          if (!raw) return new Set();
+          const arr = JSON.parse(raw);
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch (_) {
+          return new Set();
+        }
+      }
+
+      function saveFavorites(set) {
+        try {
+          localStorage.setItem(STORAGE_KEY_FAVS, JSON.stringify([...set]));
+        } catch (_) {}
+      }
+
+      let favorites = loadFavorites();
+      let selectedCategory = "すべて";
+      let searchQuery = "";
+      let currentVoice = null;
+      let player = null;
+      let isPlayerReady = false;
+      let pendingVoice = null;
+      let loadedVideoId = null;
+      let monitorTimer = null;
+      let hasScrolledForCurrentPlay = false;
+
+      const filterTabsEl = document.getElementById("filterTabs");
+      const searchInputEl = document.getElementById("searchInput");
+      const voiceGridEl = document.getElementById("voiceGrid");
+      const nowPlayingEl = document.getElementById("nowPlaying");
+      const statusDotEl = document.getElementById("statusDot");
+      const statusTextEl = document.getElementById("statusText");
+      const stopBtnEl = document.getElementById("stopBtn");
+      const randomBtnEl = document.getElementById("randomBtn");
+      const archiveCountEl = document.getElementById("archiveCount");
+      const archiveLinksEl = document.getElementById("archiveLinks");
+      const toggleArchiveBtnEl = document.getElementById("toggleArchiveBtn");
+      const archivePanelEl = document.getElementById("archivePanel");
+      const openNoticeBtnEl = document.getElementById("openNoticeBtn");
+      const closeNoticeBtnEl = document.getElementById("closeNoticeBtn");
+      const noticeModalEl = document.getElementById("noticeModal");
+
+      function renderArchives() {
+        const entries = Object.entries(ARCHIVES);
+        if (archiveCountEl) {
+          archiveCountEl.textContent = String(entries.length);
+        }
+        if (!archiveLinksEl) return;
+
+        if (entries.length === 0) {
+          archiveLinksEl.innerHTML = `<li>出典アーカイブ情報は準備中です。</li>`;
+          return;
+        }
+        archiveLinksEl.innerHTML = entries
+          .map(([vid, info]) => {
+            const title = info && info.title ? info.title : `動画ID: ${vid}`;
+            const url =
+              info && info.url
+                ? info.url
+                : `https://www.youtube.com/watch?v=${encodeURIComponent(vid)}`;
+            return `<li><a href="${url}" target="_blank" rel="noopener noreferrer">${title}</a></li>`;
+          })
+          .join("");
+      }
+
+      function getCategories() {
+        const set = new Set(["すべて", "お気に入り"]);
+        VOICES.forEach((v) => set.add(v.category));
+        return [...set];
+      }
+
+      function renderCategories() {
+        if (!filterTabsEl) return;
+        const cats = getCategories();
+        filterTabsEl.innerHTML = "";
+        cats.forEach((cat) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "tab-btn" + (cat === selectedCategory ? " is-selected" : "");
+          btn.textContent = cat;
+          btn.addEventListener("click", () => {
+            if (cat !== "すべて" && selectedCategory === cat) {
+              selectedCategory = "すべて";
+            } else {
+              selectedCategory = cat;
+            }
+            renderCategories();
+            renderCards();
+          });
+          filterTabsEl.appendChild(btn);
+        });
+      }
+
+
+      function getFilteredVoices() {
+        const q = searchQuery.trim().toLowerCase();
+        return VOICES.filter((v) => {
+          const matchCat =
+            selectedCategory === "すべて" ||
+            (selectedCategory === "お気に入り" && favorites.has(v.id)) ||
+            v.category === selectedCategory;
+          const warnText = v.loud ? "音量注意" : "";
+          const whisperText = v.whisper ? "ささやき" : "";
+          const matchQuery =
+            !q ||
+            v.label.toLowerCase().includes(q) ||
+            v.category.toLowerCase().includes(q) ||
+            warnText.includes(q) ||
+            whisperText.includes(q);
+          return matchCat && matchQuery;
+        });
+      }
+
+      function syncActiveCard() {
+        const cards = voiceGridEl.querySelectorAll(".voice-card");
+        cards.forEach((card) => {
+          const isCurrent = currentVoice && card.dataset.id === currentVoice.id;
+          card.classList.toggle("is-playing", Boolean(isCurrent));
+        });
+      }
+
+      function renderCards() {
+        const list = getFilteredVoices();
+        voiceGridEl.innerHTML = "";
+
+        if (list.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-msg";
+          empty.textContent = "条件に一致するボイスが見つかりませんでした。";
+          voiceGridEl.appendChild(empty);
+          return;
+        }
+
+        list.forEach((voice) => {
+          const card = document.createElement("div");
+          card.className =
+            "voice-card" +
+            (currentVoice && currentVoice.id === voice.id ? " is-playing" : "");
+          card.dataset.id = voice.id;
+
+          const isFav = favorites.has(voice.id);
+          const warnBadge = voice.loud
+            ? `<span class="card-warn">音量注意</span>`
+            : "";
+          const whisperBadge = voice.whisper
+            ? `<span class="card-whisper">ささやき</span>`
+            : "";
+
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="card-badges">
+                <span class="card-cat">${voice.category}</span>
+                ${whisperBadge}
+                ${warnBadge}
+              </div>
+              <button
+                type="button"
+                class="fav-toggle ${isFav ? "is-fav" : ""}"
+                aria-label="お気に入り切替"
+                title="お気に入り"
+              >${isFav ? "★" : "☆"}</button>
+            </div>
+            <div class="card-label">${voice.label}</div>
+            <div class="card-foot">
+              <span>${formatSec(voice.start)} - ${formatSec(voice.end)}</span>
+              <span>約${formatDuration(voice.start, voice.end)}</span>
+            </div>
+          `;
+
+          const favBtn = card.querySelector(".fav-toggle");
+          favBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if (favorites.has(voice.id)) {
+              favorites.delete(voice.id);
+            } else {
+              favorites.add(voice.id);
+            }
+            saveFavorites(favorites);
+            if (selectedCategory === "お気に入り") {
+              renderCards();
+            } else {
+              favBtn.classList.toggle("is-fav", favorites.has(voice.id));
+              favBtn.textContent = favorites.has(voice.id) ? "★" : "☆";
+            }
+          });
+
+          card.addEventListener("click", () => {
+            playVoice(voice);
+          });
+
+          voiceGridEl.appendChild(card);
+        });
+      }
+
+      function clearMonitor() {
+        if (monitorTimer !== null) {
+          clearInterval(monitorTimer);
+          monitorTimer = null;
+        }
+      }
+
+      function scrollToDeckIfNeeded() {
+        if (hasScrolledForCurrentPlay) return;
+        const deckEl = document.querySelector(".deck");
+        if (!deckEl) return;
+
+        const rect = deckEl.getBoundingClientRect();
+        if (rect.top < 0) {
+          hasScrolledForCurrentPlay = true;
+          deckEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      function startSegmentMonitor(voice) {
+        clearMonitor();
+        monitorTimer = setInterval(() => {
+          if (!player || typeof player.getCurrentTime !== "function") return;
+          const state =
+            typeof player.getPlayerState === "function"
+              ? player.getPlayerState()
+              : null;
+          const t = player.getCurrentTime();
+
+          if (state === YT.PlayerState.PLAYING) {
+            if (t < voice.start - 0.5) {
+              statusDotEl.classList.remove("is-active");
+              statusTextEl.textContent = "広告・頭出し待機中...";
+              scrollToDeckIfNeeded();
+              return;
+            }
+            statusDotEl.classList.add("is-active");
+            statusTextEl.textContent = `再生中 (${formatSec(t)} / 終了 ${formatSec(voice.end)})`;
+          }
+
+          if (t >= voice.end) {
+            player.pauseVideo();
+            clearMonitor();
+            statusDotEl.classList.remove("is-active");
+            statusTextEl.textContent = "再生終了（停止中）";
+          }
+        }, 150);
+      }
+
+      function playVoice(voice) {
+        nowPlayingEl.textContent = voice.label;
+        currentVoice = voice;
+        hasScrolledForCurrentPlay = false;
+        syncActiveCard();
+
+        if (!isPlayerReady || !player) {
+          pendingVoice = voice;
+          statusTextEl.textContent = "プレーヤー初期化待ち...";
+          return;
+        }
+
+        if (loadedVideoId !== voice.videoId) {
+          loadedVideoId = voice.videoId;
+          scrollToDeckIfNeeded();
+          player.loadVideoById({
+            videoId: voice.videoId,
+            startSeconds: voice.start
+          });
+        } else {
+          player.seekTo(voice.start, true);
+          player.playVideo();
+        }
+
+        startSegmentMonitor(voice);
+      }
+
+      function stopPlayback() {
+        clearMonitor();
+        pendingVoice = null;
+        currentVoice = null;
+        syncActiveCard();
+        if (player && typeof player.pauseVideo === "function") {
+          player.pauseVideo();
+        }
+        nowPlayingEl.textContent = "ボイスカードを選んでください";
+        statusDotEl.classList.remove("is-active");
+        statusTextEl.textContent = "停止中";
+      }
+
+      function playRandomVoice() {
+        const pool = getFilteredVoices();
+        const candidates = pool.length > 0 ? pool : VOICES;
+        if (candidates.length === 0) return;
+
+        let next = candidates[Math.floor(Math.random() * candidates.length)];
+        if (candidates.length > 1 && currentVoice) {
+          let guard = 0;
+          while (next.id === currentVoice.id && guard < 10) {
+            next = candidates[Math.floor(Math.random() * candidates.length)];
+            guard++;
+          }
+        }
+        playVoice(next);
+      }
+
+      if (toggleArchiveBtnEl && archivePanelEl) {
+        toggleArchiveBtnEl.addEventListener("click", () => {
+          const isOpen = archivePanelEl.classList.toggle("is-open");
+          toggleArchiveBtnEl.setAttribute("aria-expanded", String(isOpen));
+          toggleArchiveBtnEl.textContent = isOpen ? "一覧を閉じる" : "一覧を開く";
+        });
+      }
+
+      if (openNoticeBtnEl && noticeModalEl) {
+        openNoticeBtnEl.addEventListener("click", () => {
+          noticeModalEl.classList.add("is-open");
+        });
+      }
+
+      if (closeNoticeBtnEl && noticeModalEl) {
+        closeNoticeBtnEl.addEventListener("click", () => {
+          noticeModalEl.classList.remove("is-open");
+        });
+      }
+
+      if (noticeModalEl) {
+        noticeModalEl.addEventListener("click", (e) => {
+          if (e.target === noticeModalEl) {
+            noticeModalEl.classList.remove("is-open");
+          }
+        });
+      }
+
+      stopBtnEl.addEventListener("click", stopPlayback);
+      randomBtnEl.addEventListener("click", playRandomVoice);
+      searchInputEl.addEventListener("input", (e) => {
+        searchQuery = e.target.value || "";
+        renderCards();
+      });
+
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+
+      window.onYouTubeIframeAPIReady = function () {
+        const initialVoice = VOICES.find((v) => v.videoId === DEFAULT_VIDEO_ID) || VOICES[0];
+        const initialVideoId = initialVoice ? initialVoice.videoId : DEFAULT_VIDEO_ID;
+        const initialStart = initialVoice ? Math.floor(initialVoice.start) : 0;
+
+        player = new YT.Player("player", {
+          videoId: initialVideoId,
+          playerVars: {
+            playsinline: 1,
+            rel: 0,
+            modestbranding: 1,
+            start: initialStart
+          },
+          events: {
+            onReady: function () {
+              isPlayerReady = true;
+              loadedVideoId = initialVideoId;
+              statusTextEl.textContent = "準備完了（カードを押して再生）";
+              if (pendingVoice) {
+                const v = pendingVoice;
+                pendingVoice = null;
+                playVoice(v);
+              }
+            },
+            onStateChange: function (event) {
+              if (!currentVoice) return;
+              if (event.data === YT.PlayerState.PLAYING) {
+                const t =
+                  typeof player.getCurrentTime === "function"
+                    ? player.getCurrentTime()
+                    : currentVoice.start;
+                if (t < currentVoice.start - 0.5) {
+                  statusDotEl.classList.remove("is-active");
+                  statusTextEl.textContent = "広告・頭出し待機中...";
+                  scrollToDeckIfNeeded();
+                } else {
+                  statusDotEl.classList.add("is-active");
+                  statusTextEl.textContent = "再生中";
+                }
+              } else if (event.data === YT.PlayerState.PAUSED) {
+                statusDotEl.classList.remove("is-active");
+                statusTextEl.textContent = "一時停止中";
+              } else if (event.data === YT.PlayerState.ENDED) {
+                clearMonitor();
+                statusDotEl.classList.remove("is-active");
+                statusTextEl.textContent = "再生終了";
+              }
+            }
+          }
+        });
+      };
+
+      renderArchives();
+      renderCategories();
+      renderCards();
+    })();
+  </script>
+</body>
+</html>
