@@ -482,6 +482,19 @@
       color: var(--text-sub);
     }
 
+    .play-count-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+      color: var(--text-sub);
+    }
+
+    .play-count-tag.has-played {
+      color: var(--sub-violet-dark);
+      font-weight: 600;
+    }
+
     .empty-msg {
       grid-column: 1 / -1;
       text-align: center;
@@ -707,7 +720,7 @@
         </div>
         <div id="whisperAlert" class="whisper-alert" role="status" aria-live="polite">
           <span class="whisper-alert-icon" aria-hidden="true">🎧</span>
-          <span>ささやきボイス再生中：音量を上げすぎるとYouTube広告が流れた際にびっくりします。</span>
+          <span>ささやきボイス再生中：音量を上げすぎるとYouTube広告が流れた際の音量差にご注意ください。</span>
         </div>
         <div class="deck-actions">
           <button id="stopBtn" class="action-btn" type="button">停止</button>
@@ -786,9 +799,9 @@
           </p>
         </section>
         <section>
-          <h3>5. お気に入りデータの保存について</h3>
+          <h3>5. お気に入り・再生回数データの保存について</h3>
           <p>
-            お気に入り登録の状態は、お使いのブラウザ内のストレージ（localStorage）にのみ保存され、外部サーバーへ送信・収集されることはありません。
+            お気に入り登録の状態および各ボイスの再生回数カウンターは、お使いのブラウザ内のストレージ（localStorage）にのみ保存され、外部サーバーへ送信・収集されることはありません。
           </p>
         </section>
       </div>
@@ -806,6 +819,7 @@
       const RAW_VOICES = Array.isArray(CONFIG.voices) ? CONFIG.voices : [];
 
       const STORAGE_KEY_FAVS = "lyra_fushigi_voice_favs_v1";
+      const STORAGE_KEY_COUNTS = "lyra_fushigi_voice_counts_v1";
 
       function parseTimeSec(val) {
         if (typeof val === "number" && Number.isFinite(val)) return val;
@@ -869,7 +883,34 @@
         } catch (_) {}
       }
 
+      function loadPlayCounts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_COUNTS);
+          if (!raw) return {};
+          const obj = JSON.parse(raw);
+          return obj && typeof obj === "object" && !Array.isArray(obj) ? obj : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function savePlayCounts(counts) {
+        try {
+          localStorage.setItem(STORAGE_KEY_COUNTS, JSON.stringify(counts));
+        } catch (_) {}
+      }
+
+      function getPlayCount(voiceId) {
+        const val = playCounts[voiceId];
+        return typeof val === "number" && Number.isFinite(val) && val > 0 ? Math.floor(val) : 0;
+      }
+
+      function formatPlayCountText(count) {
+        return count > 0 ? `♪ ${count}回再生` : "♪ 未再生";
+      }
+
       let favorites = loadFavorites();
+      let playCounts = loadPlayCounts();
       let selectedCategory = "すべて";
       let searchQuery = "";
       let currentVoice = null;
@@ -900,6 +941,23 @@
       function updateWhisperAlert(voice) {
         if (!whisperAlertEl) return;
         whisperAlertEl.classList.toggle("is-visible", Boolean(voice && voice.whisper));
+      }
+
+      function incrementPlayCount(voiceId) {
+        const nextCount = getPlayCount(voiceId) + 1;
+        playCounts[voiceId] = nextCount;
+        savePlayCounts(playCounts);
+
+        const cards = voiceGridEl.querySelectorAll(".voice-card");
+        cards.forEach((card) => {
+          if (card.dataset.id === voiceId) {
+            const countEl = card.querySelector(".play-count-tag");
+            if (countEl) {
+              countEl.textContent = formatPlayCountText(nextCount);
+              countEl.classList.add("has-played");
+            }
+          }
+        });
       }
 
       function renderArchives() {
@@ -1000,6 +1058,7 @@
           card.dataset.id = voice.id;
 
           const isFav = favorites.has(voice.id);
+          const count = getPlayCount(voice.id);
           const warnBadge = voice.loud
             ? `<span class="card-warn">音量注意</span>`
             : "";
@@ -1023,7 +1082,7 @@
             </div>
             <div class="card-label">${voice.label}</div>
             <div class="card-foot">
-              <span>${formatSec(voice.start)} - ${formatSec(voice.end)}</span>
+              <span class="play-count-tag ${count > 0 ? "has-played" : ""}">${formatPlayCountText(count)}</span>
               <span>約${formatDuration(voice.start, voice.end)}</span>
             </div>
           `;
@@ -1114,6 +1173,8 @@
           statusTextEl.textContent = "プレーヤー初期化待ち...";
           return;
         }
+
+        incrementPlayCount(voice.id);
 
         if (loadedVideoId !== voice.videoId) {
           loadedVideoId = voice.videoId;
@@ -1223,7 +1284,7 @@
                 playVoice(v);
               }
             },
-           onStateChange: function (event) {
+            onStateChange: function (event) {
               if (!currentVoice) return;
               if (event.data === YT.PlayerState.PLAYING) {
                 const t =
