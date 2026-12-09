@@ -168,7 +168,7 @@ window.VOICE_CONFIG = {
       label: "あ゙あ゙あ゙あ゙あ゙！！ムリ待ってムリ！！",
       category: "実況",
       start: "1:29:17.0",
-      end: "1:29:26.0",
+      end: "1:29:21.0",
       loud: true
     },
     {
