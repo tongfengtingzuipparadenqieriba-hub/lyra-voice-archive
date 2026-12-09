@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>清澄ライラのふしぎなボイス</title>
 
-    <!-- OGP / SNS共有設定 -->
+  <!-- OGP / SNS共有設定 -->
   <meta property="og:site_name" content="清澄ライラのふしぎなボイス" />
   <meta property="og:title" content="清澄ライラのふしぎなボイス" />
   <meta property="og:description" content="配信のひとこまや音あそびを、気になる瞬間だけ切り出して何度でも聴けるファンメイド・ボイスデッキ" />
@@ -230,6 +230,30 @@
     @keyframes pulse {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.28); opacity: 0.7; }
+    }
+
+    /* ささやき再生時の音量差注意バナー */
+    .whisper-alert {
+      display: none;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 0.77rem;
+      line-height: 1.45;
+      font-weight: 600;
+      color: var(--sub-violet-dark);
+      background: var(--sub-violet-soft);
+      border: 1px solid rgba(136, 113, 226, 0.34);
+      border-radius: 11px;
+      padding: 7px 11px;
+    }
+
+    .whisper-alert.is-visible {
+      display: flex;
+    }
+
+    .whisper-alert-icon {
+      flex-shrink: 0;
+      line-height: 1.4;
     }
 
     .deck-actions {
@@ -681,6 +705,10 @@
           <span id="statusDot" class="pulse-dot"></span>
           <span id="statusText">待機中</span>
         </div>
+        <div id="whisperAlert" class="whisper-alert" role="status" aria-live="polite">
+          <span class="whisper-alert-icon" aria-hidden="true">🎧</span>
+          <span>ささやきボイス再生中：音量を上げすぎるとYouTube広告が流れた際の音量差にご注意ください。</span>
+        </div>
         <div class="deck-actions">
           <button id="stopBtn" class="action-btn" type="button">停止</button>
           <button id="randomBtn" class="action-btn primary" type="button">ふしぎランダム再生</button>
@@ -858,6 +886,7 @@
       const nowPlayingEl = document.getElementById("nowPlaying");
       const statusDotEl = document.getElementById("statusDot");
       const statusTextEl = document.getElementById("statusText");
+      const whisperAlertEl = document.getElementById("whisperAlert");
       const stopBtnEl = document.getElementById("stopBtn");
       const randomBtnEl = document.getElementById("randomBtn");
       const archiveCountEl = document.getElementById("archiveCount");
@@ -867,6 +896,11 @@
       const openNoticeBtnEl = document.getElementById("openNoticeBtn");
       const closeNoticeBtnEl = document.getElementById("closeNoticeBtn");
       const noticeModalEl = document.getElementById("noticeModal");
+
+      function updateWhisperAlert(voice) {
+        if (!whisperAlertEl) return;
+        whisperAlertEl.classList.toggle("is-visible", Boolean(voice && voice.whisper));
+      }
 
       function renderArchives() {
         const entries = Object.entries(ARCHIVES);
@@ -918,7 +952,6 @@
           filterTabsEl.appendChild(btn);
         });
       }
-
 
       function getFilteredVoices() {
         const q = searchQuery.trim().toLowerCase();
@@ -1074,6 +1107,7 @@
         currentVoice = voice;
         hasScrolledForCurrentPlay = false;
         syncActiveCard();
+        updateWhisperAlert(voice);
 
         if (!isPlayerReady || !player) {
           pendingVoice = voice;
@@ -1101,6 +1135,7 @@
         pendingVoice = null;
         currentVoice = null;
         syncActiveCard();
+        updateWhisperAlert(null);
         if (player && typeof player.pauseVideo === "function") {
           player.pauseVideo();
         }
@@ -1188,7 +1223,7 @@
                 playVoice(v);
               }
             },
-            onStateChange: function (event) {
+           onStateChange: function (event) {
               if (!currentVoice) return;
               if (event.data === YT.PlayerState.PLAYING) {
                 const t =
