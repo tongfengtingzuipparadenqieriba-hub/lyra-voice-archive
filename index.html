@@ -138,6 +138,24 @@
       overflow-wrap: anywhere;
     }
 
+    /* テストモード表示バナー（?sparkle=test 時のみ） */
+    .sparkle-test-banner {
+      display: none;
+      margin: 12px auto 0;
+      max-width: 520px;
+      padding: 6px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--sub-violet-dark);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px dashed var(--sub-violet);
+    }
+
+    body.is-sparkle-test .sparkle-test-banner {
+      display: inline-block;
+    }
+
     /* プレーヤーデッキ */
     .deck {
       position: sticky;
@@ -372,6 +390,7 @@
 
     .voice-card {
       position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -384,6 +403,11 @@
       text-align: left;
       box-shadow: 0 4px 16px rgba(136, 113, 226, 0.05);
       transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .voice-card > * {
+      position: relative;
+      z-index: 1;
     }
 
     .voice-card:hover {
@@ -401,6 +425,98 @@
       background: #ffffff;
       border-color: var(--sub-violet);
       box-shadow: 0 0 0 2px var(--sub-violet-glow), 0 10px 24px rgba(136, 113, 226, 0.18);
+    }
+
+    /* 100回再生達成：ふしぎなキラキラ演出 */
+    .voice-card.is-sparkling {
+      background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(244, 240, 255, 0.94) 55%,
+        rgba(255, 249, 232, 0.92) 100%
+      );
+      border-color: rgba(136, 113, 226, 0.58);
+      box-shadow:
+        0 6px 20px rgba(136, 113, 226, 0.18),
+        0 0 16px rgba(229, 165, 10, 0.18),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+    }
+
+    .voice-card.is-sparkling::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        transparent 32%,
+        rgba(255, 255, 255, 0.75) 46%,
+        rgba(182, 162, 255, 0.35) 50%,
+        rgba(255, 228, 140, 0.45) 54%,
+        transparent 68%
+      );
+      transform: translateX(-120%) skewX(-12deg);
+      animation: cardShimmer 4.8s ease-in-out infinite;
+    }
+
+    .voice-card.is-sparkling::after {
+      content: "✦";
+      position: absolute;
+      top: 34px;
+      right: 14px;
+      z-index: 2;
+      pointer-events: none;
+      font-size: 0.95rem;
+      color: #d49408;
+      text-shadow: 0 0 8px rgba(255, 215, 90, 0.9), 0 0 14px rgba(136, 113, 226, 0.5);
+      animation: starTwinkle 2.4s ease-in-out infinite;
+    }
+
+    .voice-card.is-sparkling:hover {
+      border-color: var(--sub-violet);
+      box-shadow:
+        0 10px 26px rgba(136, 113, 226, 0.25),
+        0 0 20px rgba(229, 165, 10, 0.26);
+    }
+
+    .voice-card.is-sparkling.is-just-unlocked {
+      animation: unlockPop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes cardShimmer {
+      0% {
+        transform: translateX(-130%) skewX(-12deg);
+      }
+      45%, 100% {
+        transform: translateX(160%) skewX(-12deg);
+      }
+    }
+
+    @keyframes starTwinkle {
+      0%, 100% {
+        opacity: 0.35;
+        transform: scale(0.85) rotate(0deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.22) rotate(18deg);
+      }
+    }
+
+    @keyframes unlockPop {
+      0% {
+        transform: scale(0.96);
+        box-shadow: 0 0 0 0 rgba(229, 165, 10, 0.65);
+      }
+      45% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 10px rgba(136, 113, 226, 0.22);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 6px 20px rgba(136, 113, 226, 0.18);
+      }
     }
 
     .card-top {
@@ -493,6 +609,13 @@
     .play-count-tag.has-played {
       color: var(--sub-violet-dark);
       font-weight: 600;
+    }
+
+    .play-count-tag.is-sparkle-count {
+      font-weight: 700;
+      background: linear-gradient(90deg, #6b53c9 0%, #c48305 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .empty-msg {
@@ -705,6 +828,9 @@
       </div>
       <h1>清澄ライラのふしぎなボイス</h1>
       <p>配信のひとこまや音あそびを、気になる瞬間だけ切り出して何度でも聴けるファンメイド・ボイスデッキ</p>
+      <div class="sparkle-test-banner" role="status">
+        ✦ キラキラ確認テストモード有効中（<code>?sparkle=test</code>）— 保存データは変更されません
+      </div>
     </header>
 
     <section class="deck" aria-label="再生プレーヤー">
@@ -820,6 +946,20 @@
 
       const STORAGE_KEY_FAVS = "lyra_fushigi_voice_favs_v1";
       const STORAGE_KEY_COUNTS = "lyra_fushigi_voice_counts_v1";
+      const SPARKLE_THRESHOLD = 100;
+
+      const isSparkleTestMode = (() => {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          return params.get("sparkle") === "test";
+        } catch (_) {
+          return false;
+        }
+      })();
+
+      if (isSparkleTestMode) {
+        document.body.classList.add("is-sparkle-test");
+      }
 
       function parseTimeSec(val) {
         if (typeof val === "number" && Number.isFinite(val)) return val;
@@ -905,8 +1045,14 @@
         return typeof val === "number" && Number.isFinite(val) && val > 0 ? Math.floor(val) : 0;
       }
 
+      function isCardSparkling(count) {
+        return isSparkleTestMode || count >= SPARKLE_THRESHOLD;
+      }
+
       function formatPlayCountText(count) {
-        return count > 0 ? `♪ ${count}回再生` : "♪ 未再生";
+        if (count <= 0) return "♪ 未再生";
+        if (isCardSparkling(count)) return `✦ ${count}回再生`;
+        return `♪ ${count}回再生`;
       }
 
       let favorites = loadFavorites();
@@ -944,17 +1090,28 @@
       }
 
       function incrementPlayCount(voiceId) {
-        const nextCount = getPlayCount(voiceId) + 1;
+        const prevCount = getPlayCount(voiceId);
+        const nextCount = prevCount + 1;
         playCounts[voiceId] = nextCount;
         savePlayCounts(playCounts);
+
+        const justUnlocked = prevCount < SPARKLE_THRESHOLD && nextCount >= SPARKLE_THRESHOLD;
+        const sparkling = isCardSparkling(nextCount);
 
         const cards = voiceGridEl.querySelectorAll(".voice-card");
         cards.forEach((card) => {
           if (card.dataset.id === voiceId) {
+            card.classList.toggle("is-sparkling", sparkling);
+            if (justUnlocked) {
+              card.classList.remove("is-just-unlocked");
+              void card.offsetWidth;
+              card.classList.add("is-just-unlocked");
+            }
             const countEl = card.querySelector(".play-count-tag");
             if (countEl) {
               countEl.textContent = formatPlayCountText(nextCount);
               countEl.classList.add("has-played");
+              countEl.classList.toggle("is-sparkle-count", sparkling);
             }
           }
         });
@@ -1051,14 +1208,17 @@
         }
 
         list.forEach((voice) => {
+          const isFav = favorites.has(voice.id);
+          const count = getPlayCount(voice.id);
+          const sparkling = isCardSparkling(count);
+
           const card = document.createElement("div");
           card.className =
             "voice-card" +
-            (currentVoice && currentVoice.id === voice.id ? " is-playing" : "");
+            (currentVoice && currentVoice.id === voice.id ? " is-playing" : "") +
+            (sparkling ? " is-sparkling" : "");
           card.dataset.id = voice.id;
 
-          const isFav = favorites.has(voice.id);
-          const count = getPlayCount(voice.id);
           const warnBadge = voice.loud
             ? `<span class="card-warn">音量注意</span>`
             : "";
@@ -1082,7 +1242,7 @@
             </div>
             <div class="card-label">${voice.label}</div>
             <div class="card-foot">
-              <span class="play-count-tag ${count > 0 ? "has-played" : ""}">${formatPlayCountText(count)}</span>
+              <span class="play-count-tag ${count > 0 ? "has-played" : ""} ${sparkling ? "is-sparkle-count" : ""}">${formatPlayCountText(count)}</span>
               <span>約${formatDuration(voice.start, voice.end)}</span>
             </div>
           `;
