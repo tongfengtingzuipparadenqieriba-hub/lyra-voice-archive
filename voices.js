@@ -316,6 +316,15 @@ window.VOICE_CONFIG = {
       start: "23:53",
       end: "24:00",
       loud: true
+    },
+    {
+      id: "vyfq7kuKQQ-kono-basho-kara-hanareru-2422",
+      videoId: "-Vyfq7kuKQQ",
+      label: "「この場所から離れる」だってびゃあああ！！⋯(ﾉД`)ｼｸｼｸ",
+      category: "実況",
+      start: "24:22",
+      end: "24:36",
+      loud: true
     }
   ]
 };
