@@ -290,6 +290,14 @@ window.VOICE_CONFIG = {
       category: "あいさつ・MC",
       start: "7:41",
       end: "7:47"
+    },
+    {
+      id: "vyfq7kuKQQ-omoshiroi-hanashi-1308",
+      videoId: "-Vyfq7kuKQQ",
+      label: "どうしても動けなくなったら私もおもしろい話するしねっ",
+      category: "実況",
+      start: "13:08",
+      end: "13:24"
     }
   ]
 };
