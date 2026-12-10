@@ -229,6 +229,14 @@ window.VOICE_CONFIG = {
       category: "実況",
       start: "2:40:06",
       end: "2:40:16"
+    },
+    {
+      id: "miside-kowai-daijoubu-24149",
+      videoId: "irE4c5EUNoI",
+      label: "あー怖いっ怖くないっダイジョウブッ",
+      category: "実況",
+      start: "2:41:49",
+      end: "2:49:54"
     }
   ]
 };
