@@ -236,7 +236,7 @@ window.VOICE_CONFIG = {
       label: "あー怖いっ怖くないっダイジョウブッ",
       category: "実況",
       start: "2:41:49",
-      end: "2:49:54"
+      end: "2:41:54"
     },
     {
       id: "miside-kakushimasu-aa-24204",
