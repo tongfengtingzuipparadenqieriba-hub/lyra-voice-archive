@@ -202,7 +202,7 @@ window.VOICE_CONFIG = {
       id: "miside-cappie-game-22347",
       videoId: "irE4c5EUNoI",
       label: "MiSide、キャッピーの例のシーン",
-      category: "MiSide",
+      category: "実況",
       start: "2:23:47",
       end: "2:24:22",
     }
