@@ -246,6 +246,30 @@ window.VOICE_CONFIG = {
       start: "2:42:04",
       end: "2:42:17",
       loud: true
+    },
+    {
+      id: "miside-hashiru-shift-24710",
+      videoId: "irE4c5EUNoI",
+      label: "走る！？Shiftで走る？全然遅いよぉ！⋯Spaceと間違えたよぉ！",
+      category: "実況",
+      start: "2:47:10",
+      end: "2:47:42"
+    },
+    {
+      id: "miside-docchi-oshietekurenai-30449",
+      videoId: "irE4c5EUNoI",
+      label: "どっち行ったらいいんですか、誰も教えてくれない(泣)",
+      category: "実況",
+      start: "3:04:49",
+      end: "3:05:05"
+    },
+    {
+      id: "miside-byebye-ofuro-32321",
+      videoId: "irE4c5EUNoI",
+      label: "バイバ～イ！一人でお風呂に入れるかな？心配",
+      category: "あいさつ・MC",
+      start: "3:23:21",
+      end: "3:23:43"
     }
   ]
 };
