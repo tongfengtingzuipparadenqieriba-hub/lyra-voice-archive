@@ -298,6 +298,15 @@ window.VOICE_CONFIG = {
       category: "実況",
       start: "13:08",
       end: "13:24"
+    },
+        {
+      id: "vyfq7kuKQQ-kowai-kamo-1645",
+      videoId: "-Vyfq7kuKQQ",
+      label: "こっ怖いかも⋯ねぇ怖いよ！！",
+      category: "実況",
+      start: "16:45",
+      end: "16:50",
+      loud: true
     }
   ]
 };
