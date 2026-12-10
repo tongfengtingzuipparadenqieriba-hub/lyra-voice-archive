@@ -325,6 +325,14 @@ window.VOICE_CONFIG = {
       start: "24:22",
       end: "24:36",
       loud: true
+    },
+    {
+      id: "vyfq7kuKQQ-yoru-no-kouen-kusa-no-nioi-3211",
+      videoId: "-Vyfq7kuKQQ",
+      label: "夜の公園の草の匂い好き",
+      category: "おしゃべり",
+      start: "32:11",
+      end: "32:17"
     }
   ]
 };
