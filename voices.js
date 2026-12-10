@@ -237,6 +237,15 @@ window.VOICE_CONFIG = {
       category: "実況",
       start: "2:41:49",
       end: "2:49:54"
+    },
+    {
+      id: "miside-kakushimasu-aa-24204",
+      videoId: "irE4c5EUNoI",
+      label: "隠しますっ（ﾄﾞﾝｯ）あ゙あ゙っ！！",
+      category: "実況",
+      start: "2:42:04",
+      end: "2:42:17",
+      loud: true
     }
   ]
 };
