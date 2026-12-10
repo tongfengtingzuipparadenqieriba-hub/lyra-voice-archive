@@ -197,6 +197,14 @@ window.VOICE_CONFIG = {
       start: "2:01:56.0",
       end: "2:02:05.0",
       loud: true
+    },
+    {
+      id: "miside-cappie-game-22347",
+      videoId: "irE4c5EUNoI",
+      label: "MiSide、キャッピーの例のシーン",
+      category: "MiSide",
+      start: "2:23:47",
+      end: "2:24:22",
     }
   ]
 };
