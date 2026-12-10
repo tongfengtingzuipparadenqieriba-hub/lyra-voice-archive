@@ -307,6 +307,15 @@ window.VOICE_CONFIG = {
       start: "16:45",
       end: "16:50",
       loud: true
+    },
+    {
+      id: "vyfq7kuKQQ-save-datte-2353",
+      videoId: "-Vyfq7kuKQQ",
+      label: "あ゙あ゙っ！⋯セーブだって",
+      category: "実況",
+      start: "23:53",
+      end: "24:00",
+      loud: true
     }
   ]
 };
