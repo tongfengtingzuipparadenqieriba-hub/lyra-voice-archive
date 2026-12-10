@@ -282,6 +282,14 @@ window.VOICE_CONFIG = {
       category: "あいさつ・MC",
       start: "0:00:40",
       end: "0:00:54"
+    },
+    {
+      id: "vyfq7kuKQQ-hai-arigatougozaimasu-741",
+      videoId: "-Vyfq7kuKQQ",
+      label: "はい！ありがとうございます！",
+      category: "あいさつ・MC",
+      start: "7:41",
+      end: "7:47"
     }
   ]
 };
