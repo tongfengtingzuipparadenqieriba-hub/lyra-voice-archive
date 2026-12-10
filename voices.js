@@ -219,8 +219,8 @@ window.VOICE_CONFIG = {
       videoId: "irE4c5EUNoI",
       label: "テンテンテン♪テンテンテン♪テンテンテン♪",
       category: "音あそび",
-      start: "2:23:17",
-      end: "2:23:25"
+      start: "2:32:17",
+      end: "2:３２:25"
     },
     {
       id: "miside-susumenai-24006",
