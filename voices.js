@@ -205,6 +205,14 @@ window.VOICE_CONFIG = {
       category: "実況",
       start: "2:23:47",
       end: "2:24:22",
+    },
+    {
+      id: "miside-shiraberarerukana-22756",
+      videoId: "irE4c5EUNoI",
+      label: "今度は何が調べられるかな〜♪",
+      category: "実況",
+      start: "2:27:56",
+      end: "2:28:01",
     }
   ]
 };
