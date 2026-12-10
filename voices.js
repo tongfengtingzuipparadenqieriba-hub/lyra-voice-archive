@@ -225,7 +225,7 @@ window.VOICE_CONFIG = {
     {
       id: "miside-susumenai-24006",
       videoId: "irE4c5EUNoI",
-      label: "進めない！",
+      label: "進めない！⋯キーボードの指の位置がずれてた",
       category: "実況",
       start: "2:40:06",
       end: "2:40:16"
