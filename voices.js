@@ -17,7 +17,7 @@ window.VOICE_CONFIG = {
       title: "【MiSide】物語＆ギミックに魅了されちゃうドキドキ大傑作ホラーゲーム【 #UNIT_B / #清澄ライラ】",
       url: "https://www.youtube.com/live/irE4c5EUNoI"
     },
-    -Vyfq7kuKQQ: {
+    "-Vyfq7kuKQQ": {
       title: "【MiSide】大絶叫不可避・・・・※ネタバレあり【 #UNIT_B / #清澄ライラ】",
       url: "https://www.youtube.com/live/-Vyfq7kuKQQ"
     }  
