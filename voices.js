@@ -222,5 +222,13 @@ window.VOICE_CONFIG = {
       start: "2:23:17",
       end: "2:23:25"
     },
+    {
+      id: "miside-susumenai-24006",
+      videoId: "irE4c5EUNoI",
+      label: "進めない！",
+      category: "実況",
+      start: "2:40:06",
+      end: "2:40:16"
+    }
   ]
 };
