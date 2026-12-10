@@ -16,7 +16,11 @@ window.VOICE_CONFIG = {
     irE4c5EUNoI: {
       title: "【MiSide】物語＆ギミックに魅了されちゃうドキドキ大傑作ホラーゲーム【 #UNIT_B / #清澄ライラ】",
       url: "https://www.youtube.com/live/irE4c5EUNoI"
-    }
+    },
+    -Vyfq7kuKQQ: {
+      title: "【MiSide】大絶叫不可避・・・・※ネタバレあり【 #UNIT_B / #清澄ライラ】",
+      url: "https://www.youtube.com/live/-Vyfq7kuKQQ"
+    },    
   },
 
   // ボイス一覧
@@ -270,6 +274,14 @@ window.VOICE_CONFIG = {
       category: "あいさつ・MC",
       start: "3:23:21",
       end: "3:23:43"
+    },
+    {
+      id: "vyfq7kuKQQ-konbanwa-00040",
+      videoId: "-Vyfq7kuKQQ",
+      label: "みなさ〜ん、こんばんは〜",
+      category: "あいさつ・MC",
+      start: "0:00:40",
+      end: "0:00:54"
     }
   ]
 };
