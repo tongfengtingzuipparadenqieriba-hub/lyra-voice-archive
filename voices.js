@@ -220,7 +220,7 @@ window.VOICE_CONFIG = {
       label: "テンテンテン♪テンテンテン♪テンテンテン♪",
       category: "音あそび",
       start: "2:32:17",
-      end: "2:３２:25"
+      end: "2:32:25"
     },
     {
       id: "miside-susumenai-24006",
