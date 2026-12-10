@@ -213,6 +213,14 @@ window.VOICE_CONFIG = {
       category: "実況",
       start: "2:27:56",
       end: "2:28:01",
-    }
+    },
+    {
+      id: "miside-tententen-22317",
+      videoId: "irE4c5EUNoI",
+      label: "テンテンテン♪テンテンテン♪テンテンテン♪",
+      category: "音あそび",
+      start: "2:23:17",
+      end: "2:23:25"
+    },
   ]
 };
