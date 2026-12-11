@@ -379,6 +379,41 @@
       border-color: var(--sub-violet);
       box-shadow: 0 0 0 3px var(--sub-violet-glow);
     }
+    
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .archive-select {
+      background: var(--surface-solid);
+      color: var(--text-main);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      max-width: 280px;
+      text-overflow: ellipsis;
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .archive-select:focus {
+      border-color: var(--sub-violet);
+      box-shadow: 0 0 0 3px var(--sub-violet-glow);
+    }
+
+    @media (max-width: 600px) {
+      .toolbar-controls,
+      .archive-select,
+      .search-input {
+        width: 100%;
+        max-width: none;
+      }
+    }
 
     /* ボイスカードグリッド */
     .voice-grid {
@@ -860,13 +895,18 @@
 
     <div class="toolbar">
       <div id="filterTabs" class="filter-tabs" role="tablist" aria-label="カテゴリ絞り込み"></div>
-      <input
-        id="searchInput"
-        class="search-input"
-        type="search"
-        placeholder="セリフ・カテゴリで検索..."
-        aria-label="ボイス検索"
-      />
+      <div class="toolbar-controls">
+        <select id="archiveSelect" class="archive-select" aria-label="配信枠で絞り込み">
+          <option value="all">すべての配信枠</option>
+        </select>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="セリフ・カテゴリで検索..."
+          aria-label="ボイス検索"
+        />
+      </div>
     </div>
 
     <div id="voiceGrid" class="voice-grid"></div>
@@ -1058,6 +1098,7 @@
       let favorites = loadFavorites();
       let playCounts = loadPlayCounts();
       let selectedCategory = "すべて";
+      let selectedArchive = "all";
       let searchQuery = "";
       let currentVoice = null;
       let player = null;
@@ -1078,6 +1119,7 @@
       const randomBtnEl = document.getElementById("randomBtn");
       const archiveCountEl = document.getElementById("archiveCount");
       const archiveLinksEl = document.getElementById("archiveLinks");
+      const archiveSelectEl = document.getElementById("archiveSelect");
       const toggleArchiveBtnEl = document.getElementById("toggleArchiveBtn");
       const archivePanelEl = document.getElementById("archivePanel");
       const openNoticeBtnEl = document.getElementById("openNoticeBtn");
@@ -1168,9 +1210,22 @@
         });
       }
 
+      function renderArchiveOptions() {
+        if (!archiveSelectEl) return;
+        archiveSelectEl.innerHTML = `<option value="all">すべての配信枠</option>`;
+
+        Object.entries(ARCHIVES).forEach(([vid, info]) => {
+          const opt = document.createElement("option");
+          opt.value = vid;
+          opt.textContent = info && info.title ? info.title : `動画ID: ${vid}`;
+          archiveSelectEl.appendChild(opt);
+        });
+      }
+
       function getFilteredVoices() {
         const q = searchQuery.trim().toLowerCase();
         return VOICES.filter((v) => {
+          const matchArchive = selectedArchive === "all" || v.videoId === selectedArchive;
           const matchCat =
             selectedCategory === "すべて" ||
             (selectedCategory === "お気に入り" && favorites.has(v.id)) ||
@@ -1183,7 +1238,7 @@
             v.category.toLowerCase().includes(q) ||
             warnText.includes(q) ||
             whisperText.includes(q);
-          return matchCat && matchQuery;
+          return matchArchive && matchCat && matchQuery;
         });
       }
 
@@ -1409,6 +1464,13 @@
         });
       }
 
+      if (archiveSelectEl) {
+        archiveSelectEl.addEventListener("change", (e) => {
+          selectedArchive = e.target.value || "all";
+          renderCards();
+        });
+      }
+      
       stopBtnEl.addEventListener("click", stopPlayback);
       randomBtnEl.addEventListener("click", playRandomVoice);
       searchInputEl.addEventListener("input", (e) => {
@@ -1473,6 +1535,7 @@
       };
 
       renderArchives();
+      renderArchiveOptions();
       renderCategories();
       renderCards();
     })();
