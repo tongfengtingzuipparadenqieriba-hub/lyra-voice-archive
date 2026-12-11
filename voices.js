@@ -366,6 +366,39 @@ window.VOICE_CONFIG = {
       category: "音あそび",
       start: "45:00",
       end: "45:25"
+    },
+    {
+      id: "vyfq7kuKQQ-migii-kyaa-4730",
+      videoId: "-Vyfq7kuKQQ",
+      label: "ミギィ！…きゃー！！",
+      category: "実況",
+      start: "47:30",
+      end: "47:38",
+      loud: true
+    },
+    {
+      id: "vyfq7kuKQQ-kakkoii-tokoro-kita-5245",
+      videoId: "-Vyfq7kuKQQ",
+      label: "カッコいいところ来たぁ（安心）",
+      category: "実況",
+      start: "52:45",
+      end: "52:49"
+    },
+    {
+      id: "vyfq7kuKQQ-koujou-da-suki-5402",
+      videoId: "-Vyfq7kuKQQ",
+      label: "工場だぁ、こういうの好きです",
+      category: "実況",
+      start: "54:02",
+      end: "54:28"
+    },
+    {
+      id: "vyfq7kuKQQ-mita-chan-seisei-5923",
+      videoId: "-Vyfq7kuKQQ",
+      label: "ミタちゃんがこうやって生成されてるんだぁ…おもしろーい",
+      category: "実況",
+      start: "59:23",
+      end: "59:36"
     }
   ]
 };
