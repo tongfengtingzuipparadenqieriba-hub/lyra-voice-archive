@@ -103,7 +103,7 @@ window.VOICE_CONFIG = {
     {
       id: "miside-move-aa",
       videoId: "irE4c5EUNoI",
-      label: "移動します⋯あーっ！！",
+      label: "移動します⋯あーっ！",
       category: "あいさつ・MC",
       start: "12:13.0",
       end: "12:30.0",
@@ -120,7 +120,7 @@ window.VOICE_CONFIG = {
     {
       id: "miside-no-hand-aa",
       videoId: "irE4c5EUNoI",
-      label: "あれ？行けない。手が出てこない⋯あーっ！",
+      label: "手が出てこない⋯あーっ！",
       category: "実況",
       start: "56:42.0",
       end: "56:49.0",
@@ -229,7 +229,7 @@ window.VOICE_CONFIG = {
     {
       id: "miside-susumenai-24006",
       videoId: "irE4c5EUNoI",
-      label: "進めない！⋯キーボードの指の位置がずれてた",
+      label: "進めない！⋯キーボードの指がずれてた",
       category: "実況",
       start: "2:40:06",
       end: "2:40:16"
@@ -329,7 +329,7 @@ window.VOICE_CONFIG = {
     {
       id: "vyfq7kuKQQ-yoru-no-kouen-kusa-no-nioi-3211",
       videoId: "-Vyfq7kuKQQ",
-      label: "夜の静かなときの草の匂い好き",
+      label: "あのね、夜の静かなときの草の匂いが好き",
       category: "おしゃべり",
       start: "32:11",
       end: "32:17"
