@@ -333,6 +333,39 @@ window.VOICE_CONFIG = {
       category: "おしゃべり",
       start: "32:11",
       end: "32:17"
+    },
+    {
+      id: "vyfq7kuKQQ-zakogari-neon-3735",
+      videoId: "-Vyfq7kuKQQ",
+      label: "雑魚狩りのネオンさんと思えば可愛いよねw",
+      category: "実況",
+      start: "37:35",
+      end: "37:43"
+    },
+    {
+      id: "vyfq7kuKQQ-shippai-dakitsukareru-3914",
+      videoId: "-Vyfq7kuKQQ",
+      label: "「失敗しても抱き着かれるだけ」ｼｯﾊﾟｲｼﾃﾓﾀﾞｷﾂｶﾚﾙﾀﾞｹｯ!!",
+      category: "実況",
+      start: "39:14",
+      end: "39:21",
+      loud: true
+    },
+    {
+      id: "vyfq7kuKQQ-chotto-matte-mimi-hazusu-4240",
+      videoId: "-Vyfq7kuKQQ",
+      label: "ちょっと待ってぇ耳外す",
+      category: "実況",
+      start: "42:40",
+      end: "42:47"
+    },
+    {
+      id: "vyfq7kuKQQ-ocarina-fragrance-4500",
+      videoId: "-Vyfq7kuKQQ",
+      label: "一旦オカリナ吹く（♪フレアグランス）",
+      category: "音あそび",
+      start: "45:00",
+      end: "45:25"
     }
   ]
 };
