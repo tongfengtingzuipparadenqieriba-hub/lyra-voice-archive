@@ -486,7 +486,7 @@ window.VOICE_CONFIG = {
       videoId: "-Vyfq7kuKQQ",
       label: "ヘンタイさん？",
       category: "実況",
-      start: "1:48:18",
+      start: "1:48:19",
       end: "1:48:21"
     }
   ]
