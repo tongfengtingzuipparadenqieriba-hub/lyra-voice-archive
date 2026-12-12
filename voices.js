@@ -405,7 +405,7 @@ window.VOICE_CONFIG = {
       videoId: "-Vyfq7kuKQQ",
       label: "何だったんですかぁ？通れるようになったんですかぁ？",
       category: "実況",
-      start: "1:00:06",
+      start: "1:00:07",
       end: "1:00:14"
     },
     {
@@ -414,12 +414,12 @@ window.VOICE_CONFIG = {
       label: "わぁトロッコがきたぁ",
       category: "実況",
       start: "1:01:53",
-      end: "1:01:57"
+      end: "1:01:58"
     },
     {
       id: "vyfq7kuKQQ-hougeki-junbi-10353",
       videoId: "-Vyfq7kuKQQ",
-      label: "ん？砲撃の準備はどうやってやるのぉ？",
+      label: "ん？砲撃の準備わぁ？どうやってやるのぉ？",
       category: "実況",
       start: "1:03:53",
       end: "1:04:00"
@@ -470,7 +470,7 @@ window.VOICE_CONFIG = {
       label: "ﾏｯﾃﾑﾘｬｰ!!",
       category: "実況",
       start: "1:23:06",
-      end: "1:23:09",
+      end: "1:23:10",
       loud: true
     },
     {
@@ -478,7 +478,7 @@ window.VOICE_CONFIG = {
       videoId: "-Vyfq7kuKQQ",
       label: "怖かったぁ…がんばったぁ",
       category: "実況",
-      start: "1:24:23",
+      start: "1:24:24",
       end: "1:24:33"
     },
     {
