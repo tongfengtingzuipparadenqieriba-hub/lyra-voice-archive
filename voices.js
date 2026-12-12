@@ -399,6 +399,95 @@ window.VOICE_CONFIG = {
       category: "実況",
       start: "59:23",
       end: "59:36"
+    },
+    {
+      id: "vyfq7kuKQQ-nan-dattandesuka-10006",
+      videoId: "-Vyfq7kuKQQ",
+      label: "何だったんですかぁ？通れるようになったんですかぁ？",
+      category: "実況",
+      start: "1:00:06",
+      end: "1:00:14"
+    },
+    {
+      id: "vyfq7kuKQQ-waa-torokko-kita-10153",
+      videoId: "-Vyfq7kuKQQ",
+      label: "わぁトロッコがきたぁ",
+      category: "実況",
+      start: "1:01:53",
+      end: "1:01:57"
+    },
+    {
+      id: "vyfq7kuKQQ-hougeki-junbi-10353",
+      videoId: "-Vyfq7kuKQQ",
+      label: "ん？砲撃の準備はどうやってやるのぉ？",
+      category: "実況",
+      start: "1:03:53",
+      end: "1:04:00"
+    },
+    {
+      id: "vyfq7kuKQQ-baan-te-utsu-game-10706",
+      videoId: "-Vyfq7kuKQQ",
+      label: "#％＆!?…あれだあの…ﾊﾞｧﾝて撃つゲームみたい",
+      category: "実況",
+      start: "1:07:06",
+      end: "1:07:13"
+    },
+    {
+      id: "vyfq7kuKQQ-fuhihihi-atatteru-10850",
+      videoId: "-Vyfq7kuKQQ",
+      label: "フヒヒヒ…当たってる当たってるw",
+      category: "実況",
+      start: "1:08:50",
+      end: "1:08:57"
+    },
+    {
+      id: "vyfq7kuKQQ-renda-nara-makasete-11110",
+      videoId: "-Vyfq7kuKQQ",
+      label: "連打なら任せて！",
+      category: "実況",
+      start: "1:11:10",
+      end: "1:11:14"
+    },
+    {
+      id: "vyfq7kuKQQ-aa-sumimasen-arigatou-11436",
+      videoId: "-Vyfq7kuKQQ",
+      label: "ｱｯｱｯ…ｽﾐﾏｾﾝ…ｱﾘｶﾞﾄｳｺﾞｻﾞｲﾏｽ…",
+      category: "実況",
+      start: "1:14:36",
+      end: "1:14:44"
+    },
+    {
+      id: "vyfq7kuKQQ-ashi-de-shimeta-11637",
+      videoId: "-Vyfq7kuKQQ",
+      label: "あ、足で閉めた",
+      category: "実況",
+      start: "1:16:37",
+      end: "1:16:42"
+    },
+    {
+      id: "vyfq7kuKQQ-matte-muryaa-12306",
+      videoId: "-Vyfq7kuKQQ",
+      label: "ﾏｯﾃﾑﾘｬｰ!!",
+      category: "実況",
+      start: "1:23:06",
+      end: "1:23:09",
+      loud: true
+    },
+    {
+      id: "vyfq7kuKQQ-kowakatta-ganbatta-12423",
+      videoId: "-Vyfq7kuKQQ",
+      label: "怖かったぁ…がんばったぁ",
+      category: "実況",
+      start: "1:24:23",
+      end: "1:24:33"
+    },
+    {
+      id: "vyfq7kuKQQ-hentai-san-14818",
+      videoId: "-Vyfq7kuKQQ",
+      label: "ヘンタイさん？",
+      category: "実況",
+      start: "1:48:18",
+      end: "1:48:21"
     }
   ]
 };
