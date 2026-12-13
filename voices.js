@@ -427,7 +427,7 @@ window.VOICE_CONFIG = {
     {
       id: "vyfq7kuKQQ-baan-te-utsu-game-10706",
       videoId: "-Vyfq7kuKQQ",
-      label: "#％＆!?…あれだあの…ﾊﾞｧﾝて撃つゲームみたい",
+      label: "#％＆!?…あぇだあの…ﾊﾞｧﾝて撃twuゲームみたい",
       category: "実況",
       start: "1:07:06",
       end: "1:07:13"
