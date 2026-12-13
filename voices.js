@@ -488,6 +488,110 @@ window.VOICE_CONFIG = {
       category: "実況",
       start: "1:48:19",
       end: "1:48:21"
+    },
+    {
+      id: "vyfq7kuKQQ-waa-gomen-20414",
+      videoId: "-Vyfq7kuKQQ",
+      label: "わあっ、ごめん！",
+      category: "実況",
+      start: "2:04:14",
+      end: "2:04:22"
+    },
+    {
+      id: "vyfq7kuKQQ-ababababa-ehe-21928",
+      videoId: "-Vyfq7kuKQQ",
+      label: "あばばばばっばぁ！⋯えへ",
+      category: "実況",
+      start: "2:19:28",
+      end: "2:19:35"
+    },
+    {
+      id: "vyfq7kuKQQ-murii-murimurimuri-22519",
+      videoId: "-Vyfq7kuKQQ",
+      label: "ムリィ、ムリムリムリッ",
+      category: "実況",
+      start: "2:25:19",
+      end: "2:25:24"
+    },
+    {
+      id: "vyfq7kuKQQ-nande-kowai-iro-22615",
+      videoId: "-Vyfq7kuKQQ",
+      label: "なんでこんな怖い色にするの⋯？",
+      category: "実況",
+      start: "2:26:15",
+      end: "2:26:19"
+    },
+    {
+      id: "vyfq7kuKQQ-code-zero-outou-negaimasu-23831",
+      videoId: "-Vyfq7kuKQQ",
+      label: "コードゼロ、こちらコードゼロです⋯応答願います",
+      category: "実況",
+      start: "2:38:31",
+      end: "2:38:41"
+    },
+    {
+      id: "vyfq7kuKQQ-suggoijan-24615",
+      videoId: "-Vyfq7kuKQQ",
+      label: "ｽｯｺﾞｲｼﾞｬﾝ!!",
+      category: "実況",
+      start: "2:46:15",
+      end: "2:46:19.5"
+    },
+    {
+      id: "vyfq7kuKQQ-gomi-tamattemasen-25329",
+      videoId: "-Vyfq7kuKQQ",
+      label: "結構ゴミ溜まってません？私の部屋でもこれはないよ",
+      category: "実況",
+      start: "2:53:29",
+      end: "2:53:40"
+    },
+    {
+      id: "vyfq7kuKQQ-okigae-erai-25916",
+      videoId: "-Vyfq7kuKQQ",
+      label: "お着替えもして偉いねぇ、アタシお着替えちゃんとしないやぁ",
+      category: "実況",
+      start: "2:59:16",
+      end: "2:59:21"
+    },
+    {
+      id: "vyfq7kuKQQ-oie-pc-sagyou-okigae-30046",
+      videoId: "-Vyfq7kuKQQ",
+      label: "お家でパソコン作業するのにちゃんと着替えて挑むっていうのはすごい偉いと思う⋯私はやんない⋯できないけど",
+      category: "おしゃべり",
+      start: "3:00:46",
+      end: "3:01:02"
+    },
+    {
+      id: "vyfq7kuKQQ-omoshiroi-iwarechatta-33131",
+      videoId: "-Vyfq7kuKQQ",
+      label: "おもしろいって言われちゃったwえへっ",
+      category: "実況",
+      start: "3:31:31",
+      end: "3:31:40"
+    },
+    {
+      id: "vyfq7kuKQQ-cartridge-ni-nacchatta-33306",
+      videoId: "-Vyfq7kuKQQ",
+      label: "わぁ～、カートリッジになっちゃった",
+      category: "実況",
+      start: "3:33:06",
+      end: "3:33:10"
+    },
+    {
+      id: "vyfq7kuKQQ-i-love-you-yoshi-40814",
+      videoId: "-Vyfq7kuKQQ",
+      label: "I LOVE YOU⋯よしっ！",
+      category: "実況",
+      start: "4:08:14",
+      end: "4:08:21"
+    },
+    {
+      id: "vyfq7kuKQQ-bon-appetit-41423",
+      videoId: "-Vyfq7kuKQQ",
+      label: "ボナペティ！",
+      category: "実況",
+      start: "4:14:23",
+      end: "4:14:26"
     }
   ]
 };
