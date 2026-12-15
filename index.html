@@ -116,47 +116,35 @@
       }
     }
 
-    .birthday-pill {
+    .birthday-pill-wrap {
       display: none;
+      margin-top: 14px;
+      justify-content: center;
+    }
+
+    body.is-birthday .birthday-pill-wrap {
+      display: flex;
+    }
+
+    .birthday-pill {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       color: #8a5600;
       background: linear-gradient(135deg, #fff9e6 0%, #f5efff 100%);
       border: 1px solid rgba(229, 165, 10, 0.55);
-      padding: 4px 14px;
+      padding: 5px 16px;
       border-radius: var(--radius-sm);
       box-shadow: 0 4px 14px rgba(229, 165, 10, 0.18);
-    }
-
-    body.is-birthday .birthday-pill {
-      display: inline-flex;
     }
 
     body.is-birthday .hero h1 {
       background: linear-gradient(135deg, #2d2645 0%, var(--sub-violet) 52%, #d49408 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-    }
-
-    .birthday-banner {
-      display: none;
-      margin: 14px auto 0;
-      max-width: 640px;
-      padding: 10px 16px;
-      border-radius: var(--radius-md);
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text-main);
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 249, 232, 0.92) 100%);
-      border: 1px solid rgba(229, 165, 10, 0.45);
-      box-shadow: 0 8px 22px rgba(136, 113, 226, 0.12);
-    }
-
-    body.is-birthday .birthday-banner {
-      display: block;
     }
 
     .birthday-btn {
@@ -1001,7 +989,6 @@
     <header class="hero">
       <div class="hero-badges">
         <span class="hero-tag">LYRA VOICE ARCHIVE</span>
-        <span class="birthday-pill">🎂 HAPPY BIRTHDAY 12.19</span>
         <span class="earphone-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
@@ -1012,8 +999,8 @@
       </div>
       <h1>清澄ライラのふしぎなボイス</h1>
       <p>配信のひとこまや音あそびを、気になる瞬間だけ切り出して何度でも聴けるファンメイド・ボイスデッキ</p>
-      <div class="birthday-banner" role="status">
-        🎉 本日12月19日（JST）は清澄ライラさんのお誕生日です！お気に入りのボイスでお祝いしましょう✨
+      <div class="birthday-pill-wrap" role="status">
+        <span class="birthday-pill">🎂 HAPPY BIRTHDAY 12.19</span>
       </div>
       <div id="testModeBanner" class="sparkle-test-banner" role="status"></div>
     </header>
