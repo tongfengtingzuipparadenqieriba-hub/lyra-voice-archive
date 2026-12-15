@@ -60,11 +60,156 @@
       min-height: 100vh;
       padding: 28px 18px 80px;
       line-height: 1.65;
+      position: relative;
+      overflow-x: hidden;
     }
 
     .wrap {
       max-width: 960px;
       margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 誕生日（12/19 JST）特別演出 */
+    .birthday-ambient {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    body.is-birthday .birthday-ambient {
+      display: block;
+    }
+
+    .birthday-star {
+      position: absolute;
+      top: -24px;
+      color: #d49408;
+      text-shadow: 0 0 10px rgba(255, 215, 90, 0.85), 0 0 16px rgba(136, 113, 226, 0.45);
+      opacity: 0;
+      animation: birthdayDrift linear infinite;
+    }
+
+    .birthday-star.is-violet {
+      color: var(--sub-violet);
+      text-shadow: 0 0 10px rgba(136, 113, 226, 0.65);
+    }
+
+    @keyframes birthdayDrift {
+      0% {
+        transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.78;
+      }
+      85% {
+        opacity: 0.72;
+      }
+      100% {
+        transform: translate3d(28px, 105vh, 0) rotate(220deg) scale(1.08);
+        opacity: 0;
+      }
+    }
+
+    .birthday-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #8a5600;
+      background: linear-gradient(135deg, #fff9e6 0%, #f5efff 100%);
+      border: 1px solid rgba(229, 165, 10, 0.55);
+      padding: 4px 14px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 4px 14px rgba(229, 165, 10, 0.18);
+    }
+
+    body.is-birthday .birthday-pill {
+      display: inline-flex;
+    }
+
+    body.is-birthday .hero h1 {
+      background: linear-gradient(135deg, #2d2645 0%, var(--sub-violet) 52%, #d49408 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .birthday-banner {
+      display: none;
+      margin: 14px auto 0;
+      max-width: 640px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 249, 232, 0.92) 100%);
+      border: 1px solid rgba(229, 165, 10, 0.45);
+      box-shadow: 0 8px 22px rgba(136, 113, 226, 0.12);
+    }
+
+    body.is-birthday .birthday-banner {
+      display: block;
+    }
+
+    .birthday-btn {
+      display: none;
+      background: linear-gradient(135deg, #f3b522 0%, #e5a50a 100%);
+      color: #231f32;
+      border: 1px solid rgba(184, 126, 0, 0.35);
+      box-shadow: 0 4px 12px rgba(229, 165, 10, 0.28);
+    }
+
+    .birthday-btn:hover {
+      background: linear-gradient(135deg, #ffbe2e 0%, #d89804 100%);
+      color: #231f32;
+      border-color: rgba(184, 126, 0, 0.55);
+    }
+
+    body.is-birthday .birthday-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .celebration-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .celebration-piece {
+      position: absolute;
+      bottom: -24px;
+      font-weight: 700;
+      user-select: none;
+      animation: celebrateRise var(--dur, 1.8s) cubic-bezier(0.2, 0.78, 0.3, 1) forwards;
+    }
+
+    @keyframes celebrateRise {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate3d(var(--dx, 0px), -88vh, 0) scale(1.18) rotate(var(--rot, 140deg));
+        opacity: 0;
+      }
     }
 
     /* ヘッダー */
@@ -138,11 +283,11 @@
       overflow-wrap: anywhere;
     }
 
-    /* テストモード表示バナー（?sparkle=test 時のみ） */
+    /* テストモード表示バナー（?sparkle=test / ?birthday=test 時のみ） */
     .sparkle-test-banner {
       display: none;
       margin: 12px auto 0;
-      max-width: 520px;
+      max-width: 560px;
       padding: 6px 14px;
       border-radius: var(--radius-sm);
       font-size: 0.76rem;
@@ -379,7 +524,7 @@
       border-color: var(--sub-violet);
       box-shadow: 0 0 0 3px var(--sub-violet-glow);
     }
-    
+
     .toolbar-controls {
       display: flex;
       flex-wrap: wrap;
@@ -849,10 +994,14 @@
   </style>
 </head>
 <body>
+  <div id="birthdayAmbient" class="birthday-ambient" aria-hidden="true"></div>
+  <div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
+
   <div class="wrap">
     <header class="hero">
       <div class="hero-badges">
         <span class="hero-tag">LYRA VOICE ARCHIVE</span>
+        <span class="birthday-pill">🎂 HAPPY BIRTHDAY 12.19</span>
         <span class="earphone-pill">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
@@ -863,9 +1012,10 @@
       </div>
       <h1>清澄ライラのふしぎなボイス</h1>
       <p>配信のひとこまや音あそびを、気になる瞬間だけ切り出して何度でも聴けるファンメイド・ボイスデッキ</p>
-      <div class="sparkle-test-banner" role="status">
-        ✦ キラキラ確認テストモード有効中（<code>?sparkle=test</code>）— 保存データは変更されません
+      <div class="birthday-banner" role="status">
+        🎉 本日12月19日（JST）は清澄ライラさんのお誕生日です！お気に入りのボイスでお祝いしましょう✨
       </div>
+      <div id="testModeBanner" class="sparkle-test-banner" role="status"></div>
     </header>
 
     <section class="deck" aria-label="再生プレーヤー">
@@ -886,6 +1036,7 @@
         <div class="deck-actions">
           <button id="stopBtn" class="action-btn" type="button">停止</button>
           <button id="randomBtn" class="action-btn primary" type="button">ふしぎランダム再生</button>
+          <button id="birthdayBtn" class="action-btn birthday-btn" type="button">🎉 お祝いする</button>
         </div>
         <p class="deck-note">
           ※同じカードを押すと頭出しリピートします。YouTube無料会員アカウントでは広告再生後に指定区間へ移動します。
@@ -988,17 +1139,94 @@
       const STORAGE_KEY_COUNTS = "lyra_fushigi_voice_counts_v1";
       const SPARKLE_THRESHOLD = 100;
 
-      const isSparkleTestMode = (() => {
+      const queryParams = (() => {
         try {
-          const params = new URLSearchParams(window.location.search);
-          return params.get("sparkle") === "test";
+          return new URLSearchParams(window.location.search);
         } catch (_) {
-          return false;
+          return new URLSearchParams();
         }
       })();
 
+      const isSparkleTestMode = queryParams.get("sparkle") === "test";
+      const isBirthdayTestMode = queryParams.get("birthday") === "test";
+
+      function isDecember19JST() {
+        try {
+          const parts = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Tokyo",
+            month: "numeric",
+            day: "numeric"
+          }).formatToParts(new Date());
+          const month = Number(parts.find((p) => p.type === "month")?.value);
+          const day = Number(parts.find((p) => p.type === "day")?.value);
+          return month === 12 && day === 19;
+        } catch (_) {
+          const now = new Date();
+          return now.getMonth() === 11 && now.getDate() === 19;
+        }
+      }
+
+      const isBirthdayMode = isBirthdayTestMode || isDecember19JST();
+
+      const birthdayAmbientEl = document.getElementById("birthdayAmbient");
+      const celebrationLayerEl = document.getElementById("celebrationLayer");
+      const testModeBannerEl = document.getElementById("testModeBanner");
+      const birthdayBtnEl = document.getElementById("birthdayBtn");
+
+      function renderBirthdayAmbientStars() {
+        if (!birthdayAmbientEl || !isBirthdayMode) return;
+        const glyphs = ["✦", "✧", "♪", "✶"];
+        birthdayAmbientEl.innerHTML = "";
+        for (let i = 0; i < 16; i++) {
+          const star = document.createElement("span");
+          const isViolet = i % 3 === 1;
+          star.className = "birthday-star" + (isViolet ? " is-violet" : "");
+          star.textContent = glyphs[i % glyphs.length];
+          star.style.left = `${(i * 6.3 + 3) % 97}%`;
+          star.style.fontSize = `${0.8 + (i % 4) * 0.22}rem`;
+          star.style.animationDuration = `${9 + (i % 5) * 2.2}s`;
+          star.style.animationDelay = `${-(i * 1.3)}s`;
+          birthdayAmbientEl.appendChild(star);
+        }
+      }
+
+      function launchCelebration() {
+        if (!celebrationLayerEl) return;
+        const items = ["🎉", "✦", "💜", "♪", "✨", "🎂"];
+        const count = 24;
+        for (let i = 0; i < count; i++) {
+          const piece = document.createElement("span");
+          piece.className = "celebration-piece";
+          piece.textContent = items[i % items.length];
+          piece.style.left = `${6 + Math.random() * 88}%`;
+          piece.style.fontSize = `${1 + Math.random() * 0.75}rem`;
+          piece.style.setProperty("--dx", `${(Math.random() - 0.5) * 140}px`);
+          piece.style.setProperty("--rot", `${(Math.random() - 0.5) * 320}deg`);
+          piece.style.setProperty("--dur", `${1.45 + Math.random() * 0.85}s`);
+          piece.style.animationDelay = `${Math.random() * 0.25}s`;
+          celebrationLayerEl.appendChild(piece);
+
+          piece.addEventListener("animationend", () => {
+            piece.remove();
+          });
+        }
+      }
+
+      if (isBirthdayMode) {
+        document.body.classList.add("is-birthday");
+        renderBirthdayAmbientStars();
+      }
+
       if (isSparkleTestMode) {
         document.body.classList.add("is-sparkle-test");
+      }
+
+      const activeTestLabels = [];
+      if (isSparkleTestMode) activeTestLabels.push("キラキラ確認テスト（?sparkle=test）");
+      if (isBirthdayTestMode) activeTestLabels.push("誕生日モード確認テスト（?birthday=test / JST基準）");
+      if (activeTestLabels.length > 0 && testModeBannerEl) {
+        testModeBannerEl.textContent = `✦ ${activeTestLabels.join(" + ")} 有効中 — 保存データは変更されません`;
+        testModeBannerEl.style.display = "inline-block";
       }
 
       function parseTimeSec(val) {
@@ -1436,6 +1664,10 @@
         playVoice(next);
       }
 
+      if (birthdayBtnEl) {
+        birthdayBtnEl.addEventListener("click", launchCelebration);
+      }
+
       if (toggleArchiveBtnEl && archivePanelEl) {
         toggleArchiveBtnEl.addEventListener("click", () => {
           const isOpen = archivePanelEl.classList.toggle("is-open");
@@ -1470,7 +1702,7 @@
           renderCards();
         });
       }
-      
+
       stopBtnEl.addEventListener("click", stopPlayback);
       randomBtnEl.addEventListener("click", playRandomVoice);
       searchInputEl.addEventListener("input", (e) => {
