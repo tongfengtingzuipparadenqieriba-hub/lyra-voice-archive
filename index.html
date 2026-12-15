@@ -71,8 +71,8 @@
       z-index: 1;
     }
 
-    /* 誕生日（12/19 JST）特別演出 */
-    .birthday-ambient {
+    /* 記念日（誕生日 12/19・デビュー周年 5/22 JST）特別演出 */
+    .special-ambient {
       display: none;
       position: fixed;
       inset: 0;
@@ -81,25 +81,25 @@
       overflow: hidden;
     }
 
-    body.is-birthday .birthday-ambient {
+    body.is-special-day .special-ambient {
       display: block;
     }
 
-    .birthday-star {
+    .special-star {
       position: absolute;
       top: -24px;
       color: #d49408;
       text-shadow: 0 0 10px rgba(255, 215, 90, 0.85), 0 0 16px rgba(136, 113, 226, 0.45);
       opacity: 0;
-      animation: birthdayDrift linear infinite;
+      animation: specialDrift linear infinite;
     }
 
-    .birthday-star.is-violet {
+    .special-star.is-violet {
       color: var(--sub-violet);
       text-shadow: 0 0 10px rgba(136, 113, 226, 0.65);
     }
 
-    @keyframes birthdayDrift {
+    @keyframes specialDrift {
       0% {
         transform: translate3d(0, -10px, 0) rotate(0deg) scale(0.85);
         opacity: 0;
@@ -116,17 +116,17 @@
       }
     }
 
-    .birthday-pill-wrap {
+    .special-pill-wrap {
       display: none;
       margin-top: 14px;
       justify-content: center;
     }
 
-    body.is-birthday .birthday-pill-wrap {
+    body.is-special-day .special-pill-wrap {
       display: flex;
     }
 
-    .birthday-pill {
+    .special-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -141,13 +141,20 @@
       box-shadow: 0 4px 14px rgba(229, 165, 10, 0.18);
     }
 
-    body.is-birthday .hero h1 {
+    body.is-anniversary .special-pill {
+      color: var(--sub-violet-dark);
+      background: linear-gradient(135deg, #f5efff 0%, #fff9e6 100%);
+      border-color: rgba(136, 113, 226, 0.52);
+      box-shadow: 0 4px 14px rgba(136, 113, 226, 0.18);
+    }
+
+    body.is-special-day .hero h1 {
       background: linear-gradient(135deg, #2d2645 0%, var(--sub-violet) 52%, #d49408 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .birthday-btn {
+    .celebrate-btn {
       display: none;
       background: linear-gradient(135deg, #f3b522 0%, #e5a50a 100%);
       color: #231f32;
@@ -155,13 +162,26 @@
       box-shadow: 0 4px 12px rgba(229, 165, 10, 0.28);
     }
 
-    .birthday-btn:hover {
+    .celebrate-btn:hover {
       background: linear-gradient(135deg, #ffbe2e 0%, #d89804 100%);
       color: #231f32;
       border-color: rgba(184, 126, 0, 0.55);
     }
 
-    body.is-birthday .birthday-btn {
+    body.is-anniversary .celebrate-btn {
+      background: linear-gradient(135deg, #9d87f0 0%, #7d64dc 100%);
+      color: #ffffff;
+      border-color: rgba(107, 83, 201, 0.45);
+      box-shadow: 0 4px 12px rgba(136, 113, 226, 0.3);
+    }
+
+    body.is-anniversary .celebrate-btn:hover {
+      background: linear-gradient(135deg, #aa96f5 0%, #6b53c9 100%);
+      color: #ffffff;
+      border-color: rgba(107, 83, 201, 0.65);
+    }
+
+    body.is-special-day .celebrate-btn {
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -271,11 +291,11 @@
       overflow-wrap: anywhere;
     }
 
-    /* テストモード表示バナー（?sparkle=test / ?birthday=test 時のみ） */
+    /* テストモード表示バナー（?sparkle=test / ?birthday=test / ?anniversary=test 時のみ） */
     .sparkle-test-banner {
       display: none;
       margin: 12px auto 0;
-      max-width: 560px;
+      max-width: 600px;
       padding: 6px 14px;
       border-radius: var(--radius-sm);
       font-size: 0.76rem;
@@ -982,7 +1002,7 @@
   </style>
 </head>
 <body>
-  <div id="birthdayAmbient" class="birthday-ambient" aria-hidden="true"></div>
+  <div id="specialAmbient" class="special-ambient" aria-hidden="true"></div>
   <div id="celebrationLayer" class="celebration-layer" aria-hidden="true"></div>
 
   <div class="wrap">
@@ -999,8 +1019,8 @@
       </div>
       <h1>清澄ライラのふしぎなボイス</h1>
       <p>配信のひとこまや音あそびを、気になる瞬間だけ切り出して何度でも聴けるファンメイド・ボイスデッキ</p>
-      <div class="birthday-pill-wrap" role="status">
-        <span class="birthday-pill">🎂 HAPPY BIRTHDAY 12.19</span>
+      <div class="special-pill-wrap" role="status">
+        <span id="specialPill" class="special-pill">🎂 HAPPY BIRTHDAY 12.19</span>
       </div>
       <div id="testModeBanner" class="sparkle-test-banner" role="status"></div>
     </header>
@@ -1023,7 +1043,7 @@
         <div class="deck-actions">
           <button id="stopBtn" class="action-btn" type="button">停止</button>
           <button id="randomBtn" class="action-btn primary" type="button">ふしぎランダム再生</button>
-          <button id="birthdayBtn" class="action-btn birthday-btn" type="button">🎉 お祝いする</button>
+          <button id="celebrateBtn" class="action-btn celebrate-btn" type="button">🎉 お祝いする</button>
         </div>
         <p class="deck-note">
           ※同じカードを押すと頭出しリピートします。YouTube無料会員アカウントでは広告再生後に指定区間へ移動します。
@@ -1119,12 +1139,14 @@
     (function () {
       const CONFIG = window.VOICE_CONFIG || {};
       const DEFAULT_VIDEO_ID = CONFIG.defaultVideoId || "zSmwIonV55U";
+      const DEBUT_VIDEO_ID = CONFIG.debutVideoId || "";
       const ARCHIVES = CONFIG.archives || {};
       const RAW_VOICES = Array.isArray(CONFIG.voices) ? CONFIG.voices : [];
 
       const STORAGE_KEY_FAVS = "lyra_fushigi_voice_favs_v1";
       const STORAGE_KEY_COUNTS = "lyra_fushigi_voice_counts_v1";
       const SPARKLE_THRESHOLD = 100;
+      const DEBUT_YEAR_JST = 2026;
 
       const queryParams = (() => {
         try {
@@ -1136,50 +1158,69 @@
 
       const isSparkleTestMode = queryParams.get("sparkle") === "test";
       const isBirthdayTestMode = queryParams.get("birthday") === "test";
+      const isAnniversaryTestMode = queryParams.get("anniversary") === "test";
 
-      function isDecember19JST() {
+      function getJSTDateParts() {
         try {
           const parts = new Intl.DateTimeFormat("en-US", {
             timeZone: "Asia/Tokyo",
+            year: "numeric",
             month: "numeric",
             day: "numeric"
           }).formatToParts(new Date());
-          const month = Number(parts.find((p) => p.type === "month")?.value);
-          const day = Number(parts.find((p) => p.type === "day")?.value);
-          return month === 12 && day === 19;
+          return {
+            year: Number(parts.find((p) => p.type === "year")?.value),
+            month: Number(parts.find((p) => p.type === "month")?.value),
+            day: Number(parts.find((p) => p.type === "day")?.value)
+          };
         } catch (_) {
           const now = new Date();
-          return now.getMonth() === 11 && now.getDate() === 19;
+          return {
+            year: now.getFullYear(),
+            month: now.getMonth() + 1,
+            day: now.getDate()
+          };
         }
       }
 
-      const isBirthdayMode = isBirthdayTestMode || isDecember19JST();
+      const jstDate = getJSTDateParts();
+      const isBirthdayDay = isBirthdayTestMode || (jstDate.month === 12 && jstDate.day === 19);
+      const isAnniversaryDay =
+        !isBirthdayDay &&
+        (isAnniversaryTestMode ||
+          (jstDate.month === 5 && jstDate.day === 22 && jstDate.year >= DEBUT_YEAR_JST + 1));
 
-      const birthdayAmbientEl = document.getElementById("birthdayAmbient");
+      const anniversaryYears = Math.max(1, jstDate.year - DEBUT_YEAR_JST);
+      const isSpecialDay = isBirthdayDay || isAnniversaryDay;
+
+      const specialAmbientEl = document.getElementById("specialAmbient");
       const celebrationLayerEl = document.getElementById("celebrationLayer");
+      const specialPillEl = document.getElementById("specialPill");
       const testModeBannerEl = document.getElementById("testModeBanner");
-      const birthdayBtnEl = document.getElementById("birthdayBtn");
+      const celebrateBtnEl = document.getElementById("celebrateBtn");
 
-      function renderBirthdayAmbientStars() {
-        if (!birthdayAmbientEl || !isBirthdayMode) return;
-        const glyphs = ["✦", "✧", "♪", "✶"];
-        birthdayAmbientEl.innerHTML = "";
+      function renderSpecialAmbientStars() {
+        if (!specialAmbientEl || !isSpecialDay) return;
+        const glyphs = isAnniversaryDay ? ["✦", "♪", "✧", "✶"] : ["✦", "✧", "♪", "✶"];
+        specialAmbientEl.innerHTML = "";
         for (let i = 0; i < 16; i++) {
           const star = document.createElement("span");
-          const isViolet = i % 3 === 1;
-          star.className = "birthday-star" + (isViolet ? " is-violet" : "");
+          const isViolet = isAnniversaryDay ? i % 3 !== 0 : i % 3 === 1;
+          star.className = "special-star" + (isViolet ? " is-violet" : "");
           star.textContent = glyphs[i % glyphs.length];
           star.style.left = `${(i * 6.3 + 3) % 97}%`;
           star.style.fontSize = `${0.8 + (i % 4) * 0.22}rem`;
           star.style.animationDuration = `${9 + (i % 5) * 2.2}s`;
           star.style.animationDelay = `${-(i * 1.3)}s`;
-          birthdayAmbientEl.appendChild(star);
+          specialAmbientEl.appendChild(star);
         }
       }
 
       function launchCelebration() {
         if (!celebrationLayerEl) return;
-        const items = ["🎉", "✦", "💜", "♪", "✨", "🎂"];
+        const items = isAnniversaryDay
+          ? ["🎉", "✦", "💜", "♪", "✨", "🎊"]
+          : ["🎉", "✦", "💜", "♪", "✨", "🎂"];
         const count = 24;
         for (let i = 0; i < count; i++) {
           const piece = document.createElement("span");
@@ -1199,9 +1240,24 @@
         }
       }
 
-      if (isBirthdayMode) {
-        document.body.classList.add("is-birthday");
-        renderBirthdayAmbientStars();
+      if (isSpecialDay) {
+        document.body.classList.add("is-special-day");
+        if (isAnniversaryDay) {
+          document.body.classList.add("is-anniversary");
+          if (specialPillEl) {
+            specialPillEl.textContent = `🎉 HAPPY ${anniversaryYears}ST ANNIVERSARY 05.22`;
+            if (anniversaryYears === 2) {
+              specialPillEl.textContent = "🎉 HAPPY 2ND ANNIVERSARY 05.22";
+            } else if (anniversaryYears === 3) {
+              specialPillEl.textContent = "🎉 HAPPY 3RD ANNIVERSARY 05.22";
+            } else if (anniversaryYears >= 4) {
+              specialPillEl.textContent = `🎉 HAPPY ${anniversaryYears}TH ANNIVERSARY 05.22`;
+            }
+          }
+        } else if (specialPillEl) {
+          specialPillEl.textContent = "🎂 HAPPY BIRTHDAY 12.19";
+        }
+        renderSpecialAmbientStars();
       }
 
       if (isSparkleTestMode) {
@@ -1211,6 +1267,9 @@
       const activeTestLabels = [];
       if (isSparkleTestMode) activeTestLabels.push("キラキラ確認テスト（?sparkle=test）");
       if (isBirthdayTestMode) activeTestLabels.push("誕生日モード確認テスト（?birthday=test / JST基準）");
+      if (isAnniversaryTestMode) {
+        activeTestLabels.push(`周年記念モード確認テスト（?anniversary=test / ${anniversaryYears}周年・JST基準）`);
+      }
       if (activeTestLabels.length > 0 && testModeBannerEl) {
         testModeBannerEl.textContent = `✦ ${activeTestLabels.join(" + ")} 有効中 — 保存データは変更されません`;
         testModeBannerEl.style.display = "inline-block";
@@ -1651,8 +1710,8 @@
         playVoice(next);
       }
 
-      if (birthdayBtnEl) {
-        birthdayBtnEl.addEventListener("click", launchCelebration);
+      if (celebrateBtnEl) {
+        celebrateBtnEl.addEventListener("click", launchCelebration);
       }
 
       if (toggleArchiveBtnEl && archivePanelEl) {
@@ -1701,9 +1760,28 @@
       tag.src = "https://www.youtube.com/iframe_api";
       document.head.appendChild(tag);
 
+      function resolveDebutVideoId() {
+        if (DEBUT_VIDEO_ID) return DEBUT_VIDEO_ID;
+        const archiveEntry = Object.entries(ARCHIVES).find(([, info]) => {
+          const title = info && info.title ? info.title : "";
+          return /初配信|デビュー/.test(title);
+        });
+        if (archiveEntry) return archiveEntry[0];
+        const debutVoice = VOICES.find((v) => /初配信|デビュー/.test(v.label));
+        return debutVoice ? debutVoice.videoId : DEFAULT_VIDEO_ID;
+      }
+
       window.onYouTubeIframeAPIReady = function () {
-        const initialVoice = VOICES.find((v) => v.videoId === DEFAULT_VIDEO_ID) || VOICES[0];
-        const initialVideoId = initialVoice ? initialVoice.videoId : DEFAULT_VIDEO_ID;
+        const targetDefaultVideoId = isAnniversaryDay ? resolveDebutVideoId() : DEFAULT_VIDEO_ID;
+        const initialVoice =
+          VOICES.find((v) => v.videoId === targetDefaultVideoId) ||
+          VOICES.find((v) => v.videoId === DEFAULT_VIDEO_ID) ||
+          VOICES[0];
+        const initialVideoId = isAnniversaryDay
+          ? targetDefaultVideoId
+          : initialVoice
+            ? initialVoice.videoId
+            : DEFAULT_VIDEO_ID;
         const initialStart = initialVoice ? Math.floor(initialVoice.start) : 0;
 
         player = new YT.Player("player", {

@@ -7,6 +7,9 @@ window.VOICE_CONFIG = {
   // 初期状態で読み込むメイン動画ID
   defaultVideoId: "zSmwIonV55U",
 
+  // 周年記念日（5/22 JST）限定で初期表示する初配信動画ID
+  debutVideoId: "9qLxEuLIm6Q",
+
   // 出典アーカイブ一覧（複数配信から追加する場合はここに追記）
   archives: {
     zSmwIonV55U: {
