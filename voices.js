@@ -23,7 +23,11 @@ window.VOICE_CONFIG = {
     "-Vyfq7kuKQQ": {
       title: "【MiSide】大絶叫不可避・・・・※ネタバレあり【 #UNIT_B / #清澄ライラ】",
       url: "https://www.youtube.com/live/-Vyfq7kuKQQ"
-    }  
+    },
+    "09cSB6oBCjM": {
+      title: "配信アーカイブ（09cSB6oBCjM）",
+      url: "https://www.youtube.com/live/09cSB6oBCjM"
+    }
   },
 
   // ボイス一覧
@@ -595,6 +599,14 @@ window.VOICE_CONFIG = {
       category: "実況",
       start: "4:14:23",
       end: "4:14:26"
+    }
+    {
+      id: "09cSB6oBCjM-minasa-bu-129",
+      videoId: "09cSB6oBCjM",
+      label: "みなさ～、あっ（ﾌﾞﾂｯ）",
+      category: "あいさつ・MC",
+      start: "1:29",
+      end: "1:34"
     }
   ]
 };
