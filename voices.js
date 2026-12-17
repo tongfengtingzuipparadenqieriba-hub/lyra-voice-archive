@@ -25,7 +25,7 @@ window.VOICE_CONFIG = {
       url: "https://www.youtube.com/live/-Vyfq7kuKQQ"
     },
     "09cSB6oBCjM": {
-      title: "配信アーカイブ（09cSB6oBCjM）",
+      title: "【耐久】高評価5000なるまで告知できません歌枠！！！！！【 #UNIT_B / #清澄ライラ】",
       url: "https://www.youtube.com/live/09cSB6oBCjM"
     }
   },
