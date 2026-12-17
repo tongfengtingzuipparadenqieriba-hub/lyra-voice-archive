@@ -599,7 +599,7 @@ window.VOICE_CONFIG = {
       category: "実況",
       start: "4:14:23",
       end: "4:14:26"
-    }
+    },
     {
       id: "09cSB6oBCjM-minasa-bu-129",
       videoId: "09cSB6oBCjM",
