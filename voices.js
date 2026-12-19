@@ -661,6 +661,46 @@ window.VOICE_CONFIG = {
       category: "あいさつ・MC",
       start: "14:40",
       end: "14:47"
+    },
+    {
+      id: "09cSB6oBCjM-kyurunkyun-1945",
+      videoId: "09cSB6oBCjM",
+      label: "ホントはもっときゅるんきゅるんってできるんです（さくらんぼ）",
+      category: "あいさつ・MC",
+      start: "19:45",
+      end: "19:48.5"
+    },
+    {
+      id: "09cSB6oBCjM-lip-2540",
+      videoId: "09cSB6oBCjM",
+      label: "緊張キビシイな〜リップでも塗っとくか",
+      category: "あいさつ・MC",
+      start: "25:40",
+      end: "25:48"
+    },
+    {
+      id: "09cSB6oBCjM-plank-2620",
+      videoId: "09cSB6oBCjM",
+      label: "好きですよプランク、限界を超えた感覚が好きﾀﾞｯﾊｯﾊwww",
+      category: "おしゃべり",
+      start: "26:20",
+      end: "26:29"
+    },
+    {
+      id: "09cSB6oBCjM-nokin-2649",
+      videoId: "09cSB6oBCjM",
+      label: "脳筋じゃないんだけどぉw",
+      category: "おしゃべり",
+      start: "26:49",
+      end: "26:56"
+    },
+    {
+      id: "09cSB6oBCjM-kaze-2720",
+      videoId: "09cSB6oBCjM",
+      label: "曲の色の高低差でみなさんを風邪ひかそうと",
+      category: "あいさつ・MC",
+      start: "27:20",
+      end: "27:27"
     }
   ]
 };
