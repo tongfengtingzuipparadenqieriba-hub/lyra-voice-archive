@@ -4,13 +4,8 @@
 // ============================================================
 
 window.VOICE_CONFIG = {
-  // 初期状態で読み込むメイン動画ID
   defaultVideoId: "zSmwIonV55U",
-
-  // 周年記念日（5/22 JST）限定で初期表示する初配信動画ID
   debutVideoId: "9qLxEuLIm6Q",
-
-  // 出典アーカイブ一覧（複数配信から追加する場合はここに追記）
   archives: {
     zSmwIonV55U: {
       title: "【ライラの枠】収益化記念！歌枠リレー！【 #UNIT_B / #清澄ライラ】",
@@ -29,10 +24,6 @@ window.VOICE_CONFIG = {
       url: "https://www.youtube.com/live/09cSB6oBCjM"
     }
   },
-
-  // ボイス一覧
-  // ※ videoId を省略した場合は defaultVideoId が自動的に使われます
-  // ※ start / end は "15:29.0" のようなタイムスタンプでも 158.0 のような秒数でも指定可能です
   voices: [
     {
       id: "moshi-moshi",
@@ -98,7 +89,6 @@ window.VOICE_CONFIG = {
       end: "47:59.0",
       whisper: true
     },
-    // 【MiSide】枠（irE4c5EUNoI）追加ボイス
     {
       id: "miside-greeting-lyra",
       videoId: "irE4c5EUNoI",
@@ -215,7 +205,7 @@ window.VOICE_CONFIG = {
       label: "MiSide、キャッピーの例のシーン",
       category: "実況",
       start: "2:23:47",
-      end: "2:24:22",
+      end: "2:24:22"
     },
     {
       id: "miside-shiraberarerukana-22756",
@@ -223,7 +213,7 @@ window.VOICE_CONFIG = {
       label: "今度は何が調べられるかな〜♪",
       category: "実況",
       start: "2:27:56",
-      end: "2:28:01",
+      end: "2:28:01"
     },
     {
       id: "miside-tententen-22317",
@@ -306,7 +296,7 @@ window.VOICE_CONFIG = {
       start: "13:08",
       end: "13:24"
     },
-        {
+    {
       id: "vyfq7kuKQQ-kowai-kamo-1645",
       videoId: "-Vyfq7kuKQQ",
       label: "こっ怖いかも⋯ねぇ怖いよ！！",
@@ -607,6 +597,70 @@ window.VOICE_CONFIG = {
       category: "あいさつ・MC",
       start: "1:29",
       end: "1:34"
+    },
+    {
+      id: "09cSB6oBCjM-sumaho-245",
+      videoId: "09cSB6oBCjM",
+      label: "⋯自分の手に持ってたスマホでした",
+      category: "あいさつ・MC",
+      start: "2:45",
+      end: "3:13"
+    },
+    {
+      id: "09cSB6oBCjM-omizu-326",
+      videoId: "09cSB6oBCjM",
+      label: "お水飲みます！⋯ふふふっ⋯ふふふっ",
+      category: "あいさつ・MC",
+      start: "3:26",
+      end: "3:37"
+    },
+    {
+      id: "09cSB6oBCjM-arigapon-355",
+      videoId: "09cSB6oBCjM",
+      label: "「ありがPON」ありがとうございますw申し訳ない○！※□◇＃△！",
+      category: "あいさつ・MC",
+      start: "3:55",
+      end: "4:05"
+    },
+    {
+      id: "09cSB6oBCjM-gottani-942",
+      videoId: "09cSB6oBCjM",
+      label: "楽しいと激しい緊張が、ごった煮",
+      category: "あいさつ・MC",
+      start: "9:42",
+      end: "9:50"
+    },
+    {
+      id: "09cSB6oBCjM-kincho-1016",
+      videoId: "09cSB6oBCjM",
+      label: "えへっなんか緊張する",
+      category: "あいさつ・MC",
+      start: "10:16",
+      end: "10:26"
+    },
+    {
+      id: "09cSB6oBCjM-bibideba-1034",
+      videoId: "09cSB6oBCjM",
+      label: "次の曲、とある感謝のLOVEを込めて（ビビデバ）",
+      category: "あいさつ・MC",
+      start: "10:34",
+      end: "10:42"
+    },
+    {
+      id: "09cSB6oBCjM-kojika-1410",
+      videoId: "09cSB6oBCjM",
+      label: "緊張が取れなくて膝が仔鹿状態です",
+      category: "あいさつ・MC",
+      start: "14:10",
+      end: "14:13.5"
+    },
+    {
+      id: "09cSB6oBCjM-een-ite-1440",
+      videoId: "09cSB6oBCjM",
+      label: "え～んえ～ん、イテッ",
+      category: "あいさつ・MC",
+      start: "14:40",
+      end: "14:47"
     }
   ]
 };
