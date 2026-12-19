@@ -644,7 +644,7 @@ window.VOICE_CONFIG = {
       label: "次の曲、とある感謝のLOVEを込めて（ビビデバ）",
       category: "あいさつ・MC",
       start: "10:34",
-      end: "10:42"
+      end: "10:43"
     },
     {
       id: "09cSB6oBCjM-kojika-1410",
@@ -659,7 +659,7 @@ window.VOICE_CONFIG = {
       videoId: "09cSB6oBCjM",
       label: "え～んえ～ん、イテッ",
       category: "あいさつ・MC",
-      start: "14:40",
+      start: "14:41",
       end: "14:47"
     },
     {
@@ -668,15 +668,15 @@ window.VOICE_CONFIG = {
       label: "ホントはもっときゅるんきゅるんってできるんです（さくらんぼ）",
       category: "あいさつ・MC",
       start: "19:45",
-      end: "19:48.5"
+      end: "19:49.5"
     },
     {
       id: "09cSB6oBCjM-lip-2540",
       videoId: "09cSB6oBCjM",
-      label: "緊張キビシイな〜リップでも塗っとくか",
+      label: "今日は特別緊張してるかも〜リップでも塗っとくか",
       category: "あいさつ・MC",
       start: "25:40",
-      end: "25:48"
+      end: "25:49"
     },
     {
       id: "09cSB6oBCjM-plank-2620",
@@ -697,7 +697,7 @@ window.VOICE_CONFIG = {
     {
       id: "09cSB6oBCjM-kaze-2720",
       videoId: "09cSB6oBCjM",
-      label: "曲の色の高低差でみなさんを風邪ひかそうと",
+      label: "曲の色の高低差で風邪ひかそうと",
       category: "あいさつ・MC",
       start: "27:20",
       end: "27:27"
