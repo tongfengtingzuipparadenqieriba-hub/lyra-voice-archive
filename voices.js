@@ -701,6 +701,126 @@ window.VOICE_CONFIG = {
       category: "あいさつ・MC",
       start: "27:20",
       end: "27:27"
+    },
+    {
+      id: "09cSB6oBCjM-hanakami-asmr-3804",
+      videoId: "09cSB6oBCjM",
+      label: "「鼻かみASMRください」あげません",
+      category: "あいさつ・MC",
+      start: "38:04",
+      end: "38:08"
+    },
+    {
+      id: "09cSB6oBCjM-kangeki-amearashi-4442",
+      videoId: "09cSB6oBCjM",
+      label: "感謝感激雨嵐",
+      category: "あいさつ・MC",
+      start: "44:42",
+      end: "44:45"
+    },
+    {
+      id: "09cSB6oBCjM-dededon-4552",
+      videoId: "09cSB6oBCjM",
+      label: "デデドン！",
+      category: "あいさつ・MC",
+      start: "45:52",
+      end: "45:54"
+    },
+    {
+      id: "09cSB6oBCjM-dededon-2-4642",
+      videoId: "09cSB6oBCjM",
+      label: "デデドン！（2回目）",
+      category: "あいさつ・MC",
+      start: "46:42",
+      end: "46:43.9"
+    },
+    {
+      id: "09cSB6oBCjM-asobitaizen-4751",
+      videoId: "09cSB6oBCjM",
+      label: "みんなとアソビながらアソブアソビ大全",
+      category: "あいさつ・MC",
+      start: "47:51",
+      end: "47:59"
+    },
+    {
+      id: "09cSB6oBCjM-oshirase-yoso-5034",
+      videoId: "09cSB6oBCjM",
+      label: "お知らせもこのライブのあとに⋯予想してもらえたら⋯なんか勘がいい方がいっぱい⋯待って⋯！！",
+      category: "あいさつ・MC",
+      start: "50:34",
+      end: "51:04"
+    },
+    {
+      id: "09cSB6oBCjM-wasurero-beam-5458",
+      videoId: "09cSB6oBCjM",
+      label: "忘れろビーム！！⋯どう？",
+      category: "あいさつ・MC",
+      start: "54:58",
+      end: "55:05.9"
+    },
+    {
+      id: "09cSB6oBCjM-cool-shokika-5628",
+      videoId: "09cSB6oBCjM",
+      label: "「このクールな人だれ」初期化されてて淋しいよぉ",
+      category: "あいさつ・MC",
+      start: "56:28",
+      end: "56:44"
+    },
+    {
+      id: "09cSB6oBCjM-nagarerchau-12245",
+      videoId: "09cSB6oBCjM",
+      label: "⋯これでどうだ？⋯ﾀﾝｯ⋯流れちゃうぅぅ",
+      category: "おしゃべり",
+      start: "1:22:45",
+      end: "1:23:10"
+    },
+    {
+      id: "09cSB6oBCjM-shibireru-shibui-15611",
+      videoId: "09cSB6oBCjM",
+      label: "シビレるよねっシブい！ってなる（スピッツ）",
+      category: "あいさつ・MC",
+      start: "1:56:11",
+      end: "1:56:24"
+    },
+    {
+      id: "09cSB6oBCjM-hassha-comment-15829",
+      videoId: "09cSB6oBCjM",
+      label: "発射！コメント発射！🚀",
+      category: "あいさつ・MC",
+      start: "1:58:29",
+      end: "1:58:33"
+    },
+    {
+      id: "09cSB6oBCjM-tadaima-21715",
+      videoId: "09cSB6oBCjM",
+      label: "ただいまぁ〜",
+      category: "あいさつ・MC",
+      start: "2:17:15",
+      end: "2:17:21"
+    },
+    {
+      id: "09cSB6oBCjM-ehe-21814",
+      videoId: "09cSB6oBCjM",
+      label: "えへっ",
+      category: "あいさつ・MC",
+      start: "2:18:14",
+      end: "2:18:16.9"
+    },
+    {
+      id: "09cSB6oBCjM-mata-kondo-23358",
+      videoId: "09cSB6oBCjM",
+      label: "それはまた今度ね、ふふっ",
+      category: "あいさつ・MC",
+      start: "2:33:58.0",
+      end: "2:34:03.0"
+    },
+    {
+      id: "09cSB6oBCjM-tanoshii-utawaku-25640",
+      videoId: "09cSB6oBCjM",
+      label: "とても楽しい歌枠でした",
+      category: "あいさつ・MC",
+      start: "2:56:40.0",
+      end: "2:56:44.0"
     }
   ]
 };
