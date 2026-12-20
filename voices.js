@@ -740,7 +740,7 @@ window.VOICE_CONFIG = {
       label: "みんなとアソビながらアソブアソビ大全",
       category: "あいさつ・MC",
       start: "47:51",
-      end: "47:59"
+      end: "47:59.9"
     },
     {
       id: "09cSB6oBCjM-oshirase-yoso-5034",
